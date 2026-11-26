@@ -81,7 +81,7 @@ Il n'y a pas de gabarit. L'en-tête, la navigation, le menu mobile et le pied de
 page sont **répétés dans les trente pages publiques** — quinze en
 français, quinze en anglais (la page Services, `services.html` et
 `en/services.html`, a rejoint le club le 26/11/2026 ; l'entrée « Services »
-du menu y mène depuis le 27/11, et non plus à l'ancre `#services` de
+du menu y mène depuis le 26/11, et non plus à l'ancre `#services` de
 l'accueil) — depuis le 3 octobre 2026, où `demo-margeo.html` et
 sa jumelle `en/margeo.html` ont été supprimées à la demande du propriétaire :
 l'application Margeo porte désormais sa propre page de vente, bilingue, et
