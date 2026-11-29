@@ -75,11 +75,11 @@ est derrière AgenIA.
 
 ---
 
-## Le piège de fond : vingt-huit fichiers, un seul en-tête
+## Le piège de fond : trente fichiers, un seul en-tête
 
 Il n'y a pas de gabarit. L'en-tête, la navigation, le menu mobile et le pied de
-page sont **répétés dans les vingt-huit pages publiques** — quatorze en
-français, quatorze en anglais (la page Services, `services.html` et
+page sont **répétés dans les trente pages publiques** — quinze en
+français, quinze en anglais (la page Services, `services.html` et
 `en/services.html`, a rejoint le club le 26/11/2026 ; l'entrée « Services »
 du menu y mène depuis le 27/11, et non plus à l'ancre `#services` de
 l'accueil) — depuis le 3 octobre 2026, où `demo-margeo.html` et
@@ -97,15 +97,23 @@ essai-outils.html · agence-ia-haute-savoie.html
 mentions-legales.html · blog/index.html
 blog/automatiser-prospection-mal-cadree.html · blog/20-taches-a-automatiser.html
 blog/auditer-process-pme.html · blog/calculer-roi-automatisation.html
-blog/agents-ia-whatsapp.html · services.html
+blog/agents-ia-whatsapp.html · services.html · agent-whatsapp.html
 
 en/index.html · en/prospeo.html · en/keo.html · en/planeo.html
 en/free-tools.html · en/ai-agency-geneva-haute-savoie.html
 en/legal-notice.html · en/blog/index.html
 en/blog/unqualified-prospecting-backfires.html · en/blog/20-tasks-to-automate.html
 en/blog/audit-before-you-automate.html · en/blog/automation-roi.html
-en/blog/whatsapp-ai-agents.html · en/services.html
+en/blog/whatsapp-ai-agents.html · en/services.html · en/whatsapp-ai-agent.html
 ```
+
+**29/11/2026 : la page d'offre de l'agent WhatsApp a rejoint le club** —
+`agent-whatsapp.html` et sa jumelle `en/whatsapp-ai-agent.html` (trente pages
+au total). Hors du menu (l'en-tête est plein) ; liées depuis les deux articles
+WhatsApp. Leur formulaire « Essayer sur mon entreprise » (`assets/demande-demo.js`)
+écrit à l'agent Léo (`leo.agenia.pro/demo/demande`), qui n'accepte que les
+origines déclarées dans sa console : d'où `leo.agenia.pro` dans `connect-src`.
+Aucun prix sur la page tant que l'offre n'est pas figée.
 
 **28/09/2026 : `ressources/` a fusionné avec `blog/`.** Les trois guides ont
 déménagé (mêmes noms de fichier, dossier différent), et `ressources/index.html`
@@ -168,7 +176,7 @@ forme sans `min()` est un débordement qui attend son écran.
 *derrière* la barre — mesuré à 65 px quand elle en occupe 77. Corrigé le
 22/09/2026 ; la règle doit suivre si la hauteur de l'en-tête change.
 
-**Le contrôle** : mesurer `scrollWidth − clientWidth` sur les vingt-huit
+**Le contrôle** : mesurer `scrollWidth − clientWidth` sur les trente
 pages, de 320 à 412 px. C'est trois lignes de Playwright, et c'est le seul moyen
 de voir ce qu'aucune relecture ne montre. Les seuils utiles : **320** (vieil
 iPhone SE), **375** (iPhone 8 et SE 2022, encore très répandus), **390** (iPhone
