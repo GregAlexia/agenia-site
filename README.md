@@ -288,7 +288,7 @@ hésitation : ce sont trois personnes différentes.
 | Planeo | `planeo.agenia.pro` | 24/09/2026 — un bref passage par `/fr` le 03/11/2026 a été annulé le jour même |
 | Keo | `keo.agenia.pro` | 24/09/2026, changé le 03/11/2026 |
 | Payo | `payo.agenia.pro` | 05/12/2026 — sans page produit sur ce site ; sa démo vidéo est la page publique `payo.agenia.pro/demo/` |
-| Sales Hub | `sales-hub.agenia.pro` | 05/12/2026 — démo derrière un compte de test gratuit (dépôt `sales-hub-demo`), sans vidéo : la carte montre une capture (`assets/sales-hub-apercu.jpg`) |
+| Sales Hub | `sales-hub.agenia.pro` | 05/12/2026 — application derrière un compte de test gratuit (dépôt `sales-hub-demo`) ; sa démo vidéo est la page publique `sales-hub.agenia.pro/demo` |
 
 **Keo a mené à une page de présentation dédiée (`/presentation`, `/en/presentation`)
 du 24/09 au 03/11/2026** — la seule adresse des quatre qui changeait avec la

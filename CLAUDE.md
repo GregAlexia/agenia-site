@@ -344,15 +344,15 @@ Les cartes produits **et les pages produit** portent une **façade** : un cadre
 derrière le portail : la vidéo est ce qu'on obtient en laissant ses coordonnées,
 pas ce qu'on voit avant.
 
-Cinq produits sur six en ont une. **Payo fait exception à la mécanique** : sa démo
-est un MP4 servi par l'application (`payo.agenia.pro/demo/`), pas une vidéo
-YouTube, donc sa façade est un **lien** `a.demo__ouvrir` sans `data-video`, qui
-ouvre cette page dans un nouvel onglet — rien n'est chargé avant le clic, et la
+Les six produits en ont une. **Payo et Sales Hub font exception à la mécanique** :
+leur démo est un MP4 servi par l'application (`payo.agenia.pro/demo/`,
+`sales-hub.agenia.pro/demo`), pas une vidéo YouTube, donc leur façade est un
+**lien** `a.demo__ouvrir` sans `data-video`, qui ouvre cette page dans un nouvel onglet — rien n'est chargé avant le clic, et la
 CSP n'admet aucun hôte de plus. **Un nombre impair de cartes** étale la
 dernière sur les deux colonnes au-dessus de 1150 px (`:last-child:nth-child(odd)`
-dans `styles.css`) : texte à gauche, vidéo à droite. **Sales Hub n'a pas de vidéo** : sa carte porte à la place une capture de
-l'application (`a.demo__apercu`, image dans `assets/`) qui mène à la démo —
-c'est le modèle à suivre pour le prochain produit sans vidéo. **Ne pas
+dans `styles.css`) : texte à gauche, vidéo à droite. Sales Hub a porté quelques heures, le 05/12/2026, une capture de l'application
+à la place de la vidéo qu'il n'avait pas encore (`a.demo__apercu`, retiré depuis,
+visible dans l'historique) : c'est l'issue pour un produit sans vidéo. **Ne pas
 laisser une carte vide** : la grille s'aligne sur la carte la plus haute, et un
 vide s'y lit comme un défaut plutôt que comme une absence — le cadre en
 pointillés qu'a porté Prospeo une journée est dans l'historique.
