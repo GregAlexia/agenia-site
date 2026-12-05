@@ -211,7 +211,7 @@ demeure pour toute destination traduite : envoyer un anglophone sur la version
 française annule ce que la page anglaise vient de gagner. Les
 commentaires HTML qui signalent ces liens sont numérotés par produit et par
 langue — `URL Margeo (n/6)`, `URL Keo (n/2)`, `URL Planeo (n/2)`,
-`URL Prospeo (1/1)` — pour qu'un changement d'adresse n'en oublie aucun.
+`URL Prospeo (1/1)`, `URL Payo (n/2)` — pour qu'un changement d'adresse n'en oublie aucun.
 
 ---
 

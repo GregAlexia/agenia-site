@@ -278,6 +278,24 @@ h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.12; margin: 0; le
 #produit .card { display: flex; flex-direction: column; align-items: flex-start; }
 #produit .card > p:not(.card__cta), #produit .card__list, #produit .demo { width: 100%; }
 #produit .card__cta { margin-top: auto; padding-top: 22px; }
+/* Un nombre impair de produits laisserait la dernière carte seule, en
+   demi-largeur, sur sa ligne — ce qui se lit comme un oubli. Depuis l'arrivée
+   de Payo (5e, 05/12/2026), elle s'étale sur les deux colonnes : le texte à
+   gauche, la vidéo à droite. Sous 1150 px la grille n'a qu'une colonne et la
+   règle ne s'applique pas (voir la requête média plus bas). */
+@media (min-width: 1151px) {
+  #produit .cards > .card:last-child:nth-child(odd),
+  #products .cards > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr;
+    column-gap: 40px; align-content: start;
+  }
+  #produit .cards > .card:last-child:nth-child(odd) > *,
+  #products .cards > .card:last-child:nth-child(odd) > * { grid-column: 1; }
+  #produit .cards > .card:last-child:nth-child(odd) > .demo,
+  #products .cards > .card:last-child:nth-child(odd) > .demo {
+    grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0;
+  }
+}
 
 /* ---------- Méthode (étapes) ---------- */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
@@ -596,6 +614,9 @@ letter-spacing:.02em;opacity:.65;text-transform:uppercase;white-space:nowrap}
   transition: background .18s ease, transform .18s ease;
 }
 .demo__ouvrir:hover { background: #1d1d1a; transform: translateY(-1px); }
+/* La façade de Payo est un lien (vidéo servie par l'application) : mêmes
+   couleurs qu'un bouton, sans soulignement. */
+a.demo__ouvrir { text-decoration: none; text-align: center; }
 .demo__play {
   width: 54px; height: 54px; border-radius: 50%; background: var(--ink-text);
   display: grid; place-items: center;
@@ -662,7 +683,9 @@ letter-spacing:.02em;opacity:.65;text-transform:uppercase;white-space:nowrap}
   max-width: 780px; margin: 34px auto 0; padding: 18px 22px; border-radius: var(--radius);
   background: var(--ink); color: var(--ink-text); text-align: center;
 }
-.svc-logiciels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 16px; }
+/* 190 px et non 230 depuis Payo (05/12/2026) : les cinq logiciels tiennent sur
+   une ligne dans le conteneur de 1100 px, au lieu de quatre plus un orphelin. */
+.svc-logiciels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr)); gap: 16px; }
 .svc-logiciel {
   display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: var(--radius);
   background: var(--surface); color: inherit; text-decoration: none;
