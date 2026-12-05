@@ -104,10 +104,10 @@ python3 -m http.server 8000
 
 ## La gamme mise en avant
 
-AgenIA édite cinq logiciels — **Margeo** (marges en restauration), **Prospeo**
+AgenIA édite six logiciels — **Margeo** (marges en restauration), **Prospeo**
 (prospection commerciale), **Keo** (gestion d'agence immobilière), **Planeo**
-(visualisation 3D de plans de construction) et **Payo** (paie des prestataires,
-ajouté le 05/12/2026). Le 31 août 2026, la section produits
+(visualisation 3D de plans de construction), **Payo** (paie des prestataires) et
+**Sales Hub** (agents IA de vente B2B), ces deux derniers ajoutés le 05/12/2026. Le 31 août 2026, la section produits
 est remontée juste après l'accroche : c'est elle qu'on vient voir désormais, le
 conseil sur mesure restant plus bas, comme ce qui a rendu ces produits possibles.
 
@@ -279,7 +279,7 @@ hésitation : ce sont trois personnes différentes.
 | Icône WhatsApp | `wa.me`, avec un message pré-saisi nommant le produit |
 | Icône enveloppe | Le formulaire, dont le menu « Votre demande » est prérempli |
 
-**Les cinq boutons « Découvrir » quittent le site**, dans un nouvel onglet&nbsp;:
+**Les six boutons « Découvrir » quittent le site**, dans un nouvel onglet&nbsp;:
 
 | Produit | Où mène son bouton | Depuis |
 |---|---|---|
@@ -288,6 +288,7 @@ hésitation : ce sont trois personnes différentes.
 | Planeo | `planeo.agenia.pro` | 24/09/2026 — un bref passage par `/fr` le 03/11/2026 a été annulé le jour même |
 | Keo | `keo.agenia.pro` | 24/09/2026, changé le 03/11/2026 |
 | Payo | `payo.agenia.pro` | 05/12/2026 — sans page produit sur ce site ; sa démo vidéo est la page publique `payo.agenia.pro/demo/` |
+| Sales Hub | `sales-hub.agenia.pro` | 05/12/2026 — démo derrière un compte de test gratuit (dépôt `sales-hub-demo`), sans vidéo : la carte montre une capture (`assets/sales-hub-apercu.jpg`) |
 
 **Keo a mené à une page de présentation dédiée (`/presentation`, `/en/presentation`)
 du 24/09 au 03/11/2026** — la seule adresse des quatre qui changeait avec la

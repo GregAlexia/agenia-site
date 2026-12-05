@@ -617,6 +617,24 @@ letter-spacing:.02em;opacity:.65;text-transform:uppercase;white-space:nowrap}
 /* La façade de Payo est un lien (vidéo servie par l'application) : mêmes
    couleurs qu'un bouton, sans soulignement. */
 a.demo__ouvrir { text-decoration: none; text-align: center; }
+/* Produit sans vidéo (Sales Hub, 05/12/2026) : une capture de l'application,
+   servie depuis assets/, mène à la démo. Même cadre 16/9 que la façade, pour
+   que la grille garde ses lignes ; le bouton posé dessus dit où mène le clic. */
+.demo__apercu {
+  position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  border-radius: 14px; border: 1px solid var(--border-strong); background: var(--ink);
+}
+.demo__apercu img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .3s ease; }
+.demo__apercu:hover img { transform: scale(1.02); }
+.demo__apercu-btn {
+  position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px);
+  background: var(--ink); color: var(--ink-text); border-radius: 999px; padding: 9px 16px;
+  font: 600 14px/1.3 var(--font-ui); letter-spacing: -0.01em;
+}
+.demo__apercu-btn span { font-weight: 400; opacity: .7; font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .demo__apercu img { transition: none; } }
+/* Sur téléphone, la précision sur deux lignes masquerait la moitié de la capture. */
+@media (max-width: 560px) { .demo__apercu-btn span { display: none; } }
 .demo__play {
   width: 54px; height: 54px; border-radius: 50%; background: var(--ink-text);
   display: grid; place-items: center;

@@ -253,21 +253,23 @@ genevois.
 
 ---
 
-## La gamme : cinq logiciels, et ce qu'on promet de chacun
+## La gamme : six logiciels, et ce qu'on promet de chacun
 
 **Margeo** (marges, restauration) · **Prospeo** (prospection) · **Keo** (agence
 immobilière) · **Planeo** (visualisation 3D de plans) · **Payo** (paie des
-prestataires, depuis le 05/12/2026 — dépôt `payo`, console servie par Vercel). **Sans accent** — tranché
+prestataires) · **Sales Hub** (agents IA de vente B2B) — ces deux-là depuis le
+05/12/2026, dépôts `payo` et `sales-hub-demo`. **Sales Hub** garde son nom
+anglais : c'est celui de l'application et de son adresse. **Sans accent** — tranché
 par le propriétaire le 3 septembre 2026 : c'est ce que portent les URL, et ce qui
 se dicte au téléphone. L'application, elle, s'écrit encore « Margéo » dans son
 propre dépôt ; c'est le site qui fait foi sur le nom.
 
 **Un produit n'a de page à portail que s'il ouvre vraiment.** Annoncer une démo
 qui n'existe pas coûte un prospect déçu, et une seule fois suffit à le perdre.
-**Les cinq ouvrent aujourd'hui**, chacun sur son sous-domaine :
-`margeo` · `prospeo` · `planeo` · `keo` · `payo`, tous en `.agenia.pro`.
+**Les six ouvrent aujourd'hui**, chacun sur son sous-domaine :
+`margeo` · `prospeo` · `planeo` · `keo` · `payo` · `sales-hub`, tous en `.agenia.pro`.
 
-Le bouton « Découvrir » de la carte **quitte le site** pour les cinq. Plus
+Le bouton « Découvrir » de la carte **quitte le site** pour les six. Plus
 aucune adresse `.vercel.app` n'est servie depuis le site.
 
 **Le site ne redirige jamais selon la langue ou le lieu, il propose.** Un
@@ -342,14 +344,16 @@ Les cartes produits **et les pages produit** portent une **façade** : un cadre
 derrière le portail : la vidéo est ce qu'on obtient en laissant ses coordonnées,
 pas ce qu'on voit avant.
 
-Les cinq produits en ont une. **Payo fait exception à la mécanique** : sa démo
+Cinq produits sur six en ont une. **Payo fait exception à la mécanique** : sa démo
 est un MP4 servi par l'application (`payo.agenia.pro/demo/`), pas une vidéo
 YouTube, donc sa façade est un **lien** `a.demo__ouvrir` sans `data-video`, qui
 ouvre cette page dans un nouvel onglet — rien n'est chargé avant le clic, et la
 CSP n'admet aucun hôte de plus. **Un nombre impair de cartes** étale la
 dernière sur les deux colonnes au-dessus de 1150 px (`:last-child:nth-child(odd)`
-dans `styles.css`) : texte à gauche, vidéo à droite. Si un produit arrivait sans vidéo, **ne pas
-laisser sa carte vide** : la grille s'aligne sur la carte la plus haute, et un
+dans `styles.css`) : texte à gauche, vidéo à droite. **Sales Hub n'a pas de vidéo** : sa carte porte à la place une capture de
+l'application (`a.demo__apercu`, image dans `assets/`) qui mène à la démo —
+c'est le modèle à suivre pour le prochain produit sans vidéo. **Ne pas
+laisser une carte vide** : la grille s'aligne sur la carte la plus haute, et un
 vide s'y lit comme un défaut plutôt que comme une absence — le cadre en
 pointillés qu'a porté Prospeo une journée est dans l'historique.
 
