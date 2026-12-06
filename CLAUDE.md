@@ -640,7 +640,13 @@ dépôt de l'agent ; ligne en base compressée (gzip puis base64).
 Depuis le 22/11/2026, « Chatbot du site » (`whatsapp-chatbot-site`,
 `#whatsapp-chatbot-site`) : installer la bulle de discussion de l'agent sur le
 site d'un client, ce que voit le visiteur, répondre depuis la console. Source
-`docs/CHATBOT-SITE.md` du dépôt de l'agent ; ligne en base compressée.
+`docs/CHATBOT-SITE.md` du dépôt de l'agent ; ligne en base en HTML clair depuis
+le 06/12/2026 (l'ancienne, compressée, gardée sous
+`whatsapp-chatbot-site-archive-2026-11-22`). Juste après, « Cahier des charges
+chatbot » (`whatsapp-chatbot-cdc`, `#whatsapp-chatbot-cdc`, depuis le
+06/12/2026) : les six exigences d'un client pour un chatbot de site, ce qui y
+répond dans Léo, où et comment le vérifier, la recette et les limites. Source
+`docs/CAHIER-DES-CHARGES-CHATBOT.md`.
 Puis « Agent client » (`whatsapp-agent-client`, `#whatsapp-agent-client`) : créer
 l'agent d'un client en un clic depuis sa démo (ligne DNS `*` chez OVH, ce que
 l'agent sait au départ, dépannage). Source `docs/AGENT-CLIENT.md` ; ligne compressée.

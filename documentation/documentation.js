@@ -15,7 +15,7 @@
    celui-ci. Elles sont facultatives — une clé absente retire sa
    sous-rubrique sans masquer le reste. Le fragment (#priorites,
    #securite, #cibl, #margeo, #planeo, #maileo, #couteo, #keo, #trimailo,
-   #documeo, #keo-comptes, #prompt-analyse, #prd, #prd-documeo, #plan-documeo, #prd-keo, #plan-keo, #keo-douleurs, #keo-entretien, #keo-roadmap, #claude, #astuces, #cles-api, #n8n-hostinger, #whatsapp-agent, #whatsapp-console, #whatsapp-meta, #whatsapp-enrichir, #whatsapp-client, #whatsapp-demo-resto, #whatsapp-standardiste, #whatsapp-demos-prospects, #whatsapp-chatbot-site, #whatsapp-agent-client, #video-process, #video-outils, #video-ameliorations, #app-admineo, #app-prospeo, #app-cibl, #app-voceo, #app-coach-sante,
+   #documeo, #keo-comptes, #prompt-analyse, #prd, #prd-documeo, #plan-documeo, #prd-keo, #plan-keo, #keo-douleurs, #keo-entretien, #keo-roadmap, #claude, #astuces, #cles-api, #n8n-hostinger, #whatsapp-agent, #whatsapp-console, #whatsapp-meta, #whatsapp-enrichir, #whatsapp-client, #whatsapp-demo-resto, #whatsapp-standardiste, #whatsapp-demos-prospects, #whatsapp-chatbot-site, #whatsapp-chatbot-cdc, #whatsapp-agent-client, #video-process, #video-outils, #video-ameliorations, #app-admineo, #app-prospeo, #app-cibl, #app-voceo, #app-coach-sante,
    #app-reseauteo, #app-marcheo, #app-permis3d, #app-speed-to-lead,
    #app-leadpage-studio, #app-resto-voice, #inventaire, #sources)
    ouvre directement la sienne, au chargement comme depuis un lien écrit
@@ -100,6 +100,9 @@
     // La même IA dans une bulle posée sur le site d'un client : l'installer,
     // ce que voit le visiteur, répondre depuis la console.
     { cle: "whatsapp-chatbot-site", fragment: "whatsapp-chatbot-site", libelle: "WhatsApp — chatbot du site", groupe: "whatsapp", court: "Chatbot du site" },
+    // Le cahier des charges d'un client (offre Upwork du 06/12/2026) et, exigence
+    // par exigence, ce qui y répond dans Léo, avec la recette à jouer sur le site.
+    { cle: "whatsapp-chatbot-cdc", fragment: "whatsapp-chatbot-cdc", libelle: "WhatsApp — cahier des charges du chatbot", groupe: "whatsapp", court: "Cahier des charges chatbot" },
     // Du « oui » du prospect à son propre agent en ligne : le bouton de la
     // console, la ligne DNS à poser une fois, ce que l'agent sait au départ.
     { cle: "whatsapp-agent-client", fragment: "whatsapp-agent-client", libelle: "WhatsApp — agent client en un clic", groupe: "whatsapp", court: "Agent client" },
