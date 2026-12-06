@@ -325,7 +325,8 @@ Chaque page porte sa CSP en `<meta http-equiv>`. Deux conséquences :
 
 - **Un nouvel hôte contacté doit être ajouté à `connect-src`** de toutes les
   pages concernées, sinon la requête est refusée en silence côté navigateur.
-  Aujourd'hui : `api.web3forms.com` et le projet Supabase. Les lecteurs vidéo
+  Aujourd'hui : `api.web3forms.com`, le projet Supabase et `leo.agenia.pro`
+  (l'assistant, voir plus bas — aussi dans `script-src`). Les lecteurs vidéo
   demandent en plus **`frame-src https://www.youtube-nocookie.com`** sur
   `index.html` : `frame-src` non déclaré retombe sur `default-src 'self'`, donc
   l'iframe est bloquée.
@@ -333,6 +334,38 @@ Chaque page porte sa CSP en `<meta http-equiv>`. Deux conséquences :
   en JavaScript est ignorée — les barres de jauge des statistiques ne s'étaient
   pas affichées, sans la moindre erreur visible — et le contenu importé de la
   documentation perdrait sa mise en forme.
+
+---
+
+## L'assistant de discussion (Léo)
+
+La bulle en bas à droite est **Léo**, l'agent d'AgenIA (dépôt privé
+`agent-whatsapp-leo`, servi par `leo.agenia.pro`) : une ligne avant `</body>`,
+`<script src="https://leo.agenia.pro/chatbot.js" defer data-couleur="#121210">`,
+plus `data-langue="en"` sous `en/`. **Sur les trente pages indexables** depuis
+le 06/12/2026 (les pages françaises l'avaient depuis le 22/11 ; les anglaises
+l'attendaient faute de réponses en anglais, que la bulle sait donner depuis).
+Les redirections `noindex` n'en ont pas besoin. Elle remplace le bouton
+WhatsApp flottant, retiré pour ne pas empiler deux ronds au même endroit ; la
+fenêtre garde un lien « Continuer sur WhatsApp ».
+
+**Ce que la page promet, la bulle doit le tenir** — trois points, vérifiés :
+
+- **Le navigateur ne garde que l'identifiant et l'état de la fenêtre**, ce que
+  disent les sections « Cookies » des deux politiques. Depuis le code Léo du
+  06/12/2026 (à déployer sur son serveur), `chatbot.js` ne les écrit plus qu'au
+  premier message ; les politiques sont rédigées pour rester vraies avant comme
+  après ce déploiement. Si la bulle se met à stocker autre chose, elles
+  deviennent fausses sans que rien ne rougisse.
+- **Les réponses viennent du site et des documents d'AgenIA.** La base de Léo
+  s'alimente depuis sa console (`/admin` → Documents → « Importer le site »),
+  qui lit le `sitemap.xml` : **une page ajoutée ici n'est connue de Léo qu'au
+  prochain import**, et une page oubliée du sitemap ne l'est jamais. Les pages
+  `noindex` et les jumelles anglaises sont écartées exprès.
+- **La politique de confidentialité nomme l'assistant** (§ « Assistant de
+  discussion (Léo) », FR et EN) et renvoie, pour la durée et les sous-traitants,
+  à celle que l'agent génère depuis sa configuration réelle. Un sous-traitant
+  ajouté côté Léo se déclare là-bas, pas ici.
 
 ---
 

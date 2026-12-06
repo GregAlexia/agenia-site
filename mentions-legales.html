@@ -34,7 +34,7 @@
   <meta name="twitter:image" content="https://www.agenia.pro/assets/og-image.jpg" />
 
   <!-- Sécurité : Content-Security-Policy (polices auto-hébergées) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://quygyeesmtxgykerjtjr.supabase.co; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://leo.agenia.pro; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://quygyeesmtxgykerjtjr.supabase.co https://leo.agenia.pro; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d8bff'/%3E%3Cstop offset='1' stop-color='%23b06bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070b18'/%3E%3Cpath d='M16 6l8 20h-4l-1.4-3.8h-5.2L12 26H8L16 6zm0 7.2l-1.6 4.4h3.2L16 13.2z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
@@ -165,7 +165,7 @@
         </p>
         <h3>Données collectées</h3>
         <p>
-          Le site collecte des données dans deux cas seulement. Le premier est
+          Le site collecte des données dans trois cas seulement. Le premier est
           celui où vous remplissez volontairement un formulaire&nbsp;:
         </p>
         <ul>
@@ -180,7 +180,9 @@
         </ul>
         <p>
           Le second est la mesure d'audience décrite ci-dessous, qui ne vous
-          demande rien et ne permet pas de vous reconnaître.
+          demande rien et ne permet pas de vous reconnaître. Le troisième est
+          l'assistant de discussion, lui aussi décrit ci-dessous, dès que vous
+          lui écrivez.
         </p>
 
         <h3>Mesure d'audience</h3>
@@ -199,6 +201,34 @@
           visiteurs. Ces données ne sont ni partagées ni revendues, et servent
           uniquement à savoir quelles pages sont lues. La base légale est
           l'intérêt légitime, la mesure étant anonyme et limitée à ce seul usage.
+        </p>
+        <h3>Assistant de discussion (Léo)</h3>
+        <p>
+          La bulle en bas des pages ouvre une discussion avec Léo, l'assistant
+          d'AgenIA, dont les réponses sont rédigées par une intelligence
+          artificielle à partir des pages du site et des documents d'AgenIA.
+          <strong>Aucune conversation n'est enregistrée tant que vous
+          n'écrivez pas.</strong>
+        </p>
+        <p>
+          Les messages que vous écrivez, et les coordonnées que vous choisissez
+          d'y laisser, sont envoyés au serveur d'AgenIA (leo.agenia.pro, hébergé
+          par Hostinger en Allemagne). Pour rédiger la réponse, le texte de la
+          conversation est transmis à Anthropic (États-Unis), qui fournit le
+          modèle d'IA, et la question à Google, qui sert à la recherche dans les
+          documents d'AgenIA ; ces transferts reposent sur les clauses
+          contractuelles types de la Commission européenne. Un membre de
+          l'équipe peut lire la conversation et y répondre. Ces données servent
+          à répondre à votre question et, si vous le demandez, à vous
+          recontacter ; la base légale est l'intérêt légitime d'AgenIA à
+          répondre aux demandes qui lui sont adressées.
+        </p>
+        <p>
+          Un identifiant aléatoire est enregistré dans votre navigateur pour
+          retrouver la conversation d'une page à l'autre ; il ne permet pas de
+          savoir qui vous êtes. La durée de conservation des
+          conversations et la liste complète des sous-traitants figurent dans la
+          <a href="https://leo.agenia.pro/legal/confidentialite" target="_blank" rel="noopener">politique de confidentialité de l'assistant</a>, établie à partir de sa configuration réelle.
         </p>
         <h3>Finalité &amp; base légale</h3>
         <p>
@@ -274,7 +304,9 @@
           Ce site n'utilise aucun cookie de suivi ni de traçage publicitaire.
           Les polices de caractères sont hébergées sur le site lui-même&nbsp;:
           aucune donnée n'est transmise à un service tiers lors de la simple
-          consultation des pages.
+          consultation des pages. Le script de l'assistant de discussion est
+          chargé depuis le serveur d'AgenIA (leo.agenia.pro), pas depuis un
+          service tiers.
         </p>
         <p>
           Une seule information est conservée dans votre navigateur&nbsp;: la
@@ -283,6 +315,12 @@
           Elle sert uniquement à ne plus vous reposer la question. Elle ne quitte
           jamais votre appareil, ne nous est pas transmise et disparaît lorsque
           vous effacez les données de navigation.
+        </p>
+        <p>
+          L'assistant de discussion y conserve en outre deux informations, de la
+          même façon locales à votre navigateur&nbsp;: l'identifiant aléatoire de
+          la conversation (voir plus haut) et l'état ouvert ou fermé de sa
+          fenêtre, pour la retrouver telle quelle sur la page suivante.
         </p>
       </section>
 
@@ -320,5 +358,8 @@
   </footer>
 
   <script src="script.js"></script>
+  <!-- Assistant Léo : la bulle de discussion, sur toutes les pages indexables
+       depuis le 06/12/2026 (voir CLAUDE.md, « L'assistant de discussion »). -->
+  <script src="https://leo.agenia.pro/chatbot.js" defer data-couleur="#121210"></script>
 </body>
 </html>

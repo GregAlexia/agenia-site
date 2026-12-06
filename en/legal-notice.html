@@ -34,7 +34,7 @@
   <meta name="twitter:description" content="Legal notice and privacy policy for the AgenIA website (agenia.pro), in English." />
   <meta name="twitter:image" content="https://www.agenia.pro/assets/og-image-en.jpg" />
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://quygyeesmtxgykerjtjr.supabase.co; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://leo.agenia.pro; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://api.web3forms.com https://quygyeesmtxgykerjtjr.supabase.co https://leo.agenia.pro; form-action 'self' https://api.web3forms.com; base-uri 'self'; object-src 'none'" />
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236d8bff'/%3E%3Cstop offset='1' stop-color='%23b06bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070b18'/%3E%3Cpath d='M16 6l8 20h-4l-1.4-3.8h-5.2L12 26H8L16 6zm0 7.2l-1.6 4.4h3.2L16 13.2z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../styles.css" />
@@ -161,7 +161,7 @@
         </p>
         <h3>Data collected</h3>
         <p>
-          The site collects data in two cases only. The first is when you
+          The site collects data in three cases only. The first is when you
           voluntarily fill in a form:
         </p>
         <ul>
@@ -175,7 +175,8 @@
         </ul>
         <p>
           The second is the audience measurement described below, which asks you
-          for nothing and cannot recognise you.
+          for nothing and cannot recognise you. The third is the chat assistant,
+          also described below, as soon as you write to it.
         </p>
 
         <h3>Audience measurement</h3>
@@ -193,6 +194,32 @@
           visitors. This data is neither shared nor sold, and serves only to know
           which pages are read. The legal basis is legitimate interest, the
           measurement being anonymous and limited to that single use.
+        </p>
+        <h3>Chat assistant (Léo)</h3>
+        <p>
+          The bubble at the bottom of the pages opens a chat with Léo, AgenIA's
+          assistant, whose replies are written by an artificial intelligence
+          from the site's pages and AgenIA's documents. <strong>No conversation
+          is recorded until you write.</strong>
+        </p>
+        <p>
+          The messages you write, and any contact details you choose to leave,
+          are sent to AgenIA's server (leo.agenia.pro, hosted by Hostinger in
+          Germany). To write the reply, the text of the conversation is sent to
+          Anthropic (United States), which provides the AI model, and the
+          question to Google, which powers the search through AgenIA's
+          documents; these transfers rely on the European Commission's standard
+          contractual clauses. A member of the team may read the conversation
+          and reply to it. This data is used to answer your question and, if
+          you ask, to get back to you; the legal basis is AgenIA's legitimate
+          interest in answering the enquiries it receives.
+        </p>
+        <p>
+          A random identifier is stored in your browser so that the
+          conversation follows you from one page to the next; it cannot tell
+          who you are. How long conversations are kept and
+          the full list of processors are set out in the
+          <a href="https://leo.agenia.pro/legal/confidentialite" target="_blank" rel="noopener">assistant's privacy policy</a> (in French), generated from its actual configuration.
         </p>
         <h3>Purpose &amp; legal basis</h3>
         <p>
@@ -264,7 +291,8 @@
         <p>
           This site uses no tracking or advertising cookies. The fonts are
           hosted on the site itself: no data is sent to any third-party service
-          when you simply read the pages.
+          when you simply read the pages. The chat assistant's script is loaded
+          from AgenIA's own server (leo.agenia.pro), not from a third party.
         </p>
         <p>
           One single thing is kept in your browser: the <strong>language you
@@ -272,6 +300,12 @@
           offering the other version. It serves only to stop asking you again.
           It never leaves your device, is never sent to us, and disappears when
           you clear your browsing data.
+        </p>
+        <p>
+          The chat assistant also keeps two items there, just as local to your
+          browser: the conversation's random identifier (see above) and whether
+          its window is open or closed, so that you find it as you left it on
+          the next page.
         </p>
       </section>
 
@@ -309,5 +343,8 @@
   </footer>
 
   <script src="../script.js"></script>
+  <!-- Assistant Léo : la bulle de discussion, sur toutes les pages indexables
+       depuis le 06/12/2026 (voir CLAUDE.md, « L'assistant de discussion »). -->
+  <script src="https://leo.agenia.pro/chatbot.js" defer data-couleur="#121210" data-langue="en"></script>
 </body>
 </html>
