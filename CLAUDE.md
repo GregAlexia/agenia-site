@@ -650,6 +650,12 @@ répond dans Léo, où et comment le vérifier, la recette et les limites. Sourc
 Puis « Agent client » (`whatsapp-agent-client`, `#whatsapp-agent-client`) : créer
 l'agent d'un client en un clic depuis sa démo (ligne DNS `*` chez OVH, ce que
 l'agent sait au départ, dépannage). Source `docs/AGENT-CLIENT.md` ; ligne compressée.
+Puis « Démo voix » (`whatsapp-demo-voix`, `#whatsapp-demo-voix`, depuis le 08/12/2026) :
+la réceptionniste vocale Vocéo en IT/FR/EN — comment tester la démo
+`calleo.agenia.pro/voce` (clé publique Vapi dans le fragment `#k=`), ce qui tourne,
+actions restantes. HTML en clair, CSS cloisonné sous `#doc .vx` ; aucun secret
+(la clé publique Vapi n'est pas stockée ici). La démo elle-même n'est pas sur le
+site : elle est servie par n8n sur le VPS.
 
 **« Vidéos Reels »** (groupe `videos`, `#videos`, depuis le 24/11/2026) : le studio
 de Reels Instagram que Claude fait tourner à partir d'un simple sujet (avatar 2D à
