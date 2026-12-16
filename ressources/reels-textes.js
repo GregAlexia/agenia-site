@@ -1,0 +1,34 @@
+/* ============================================================
+   AgenIA — Texte des articles de ressources/reels.html, par
+   mot-clé. Séparé de reels-fiches.js, que le flux Instagram lit
+   pour savoir quels mots-clés ont une page.
+   `reel` : chemin de la publication Instagram.
+   ============================================================ */
+window.AgeniaTextes = {
+  visible: { reel: "p/Dg8dAgBihkC", points: ["Ajouter tes horaires de fêtes à ta fiche d'établissement.", "Compléter la fiche : produits, photos, description.", "Répondre aux avis.", "Suivre les conseils de Google pour ses réponses IA."], titrePoints: "Les 4 gestes",
+    commencer: "Ajoute aujourd'hui tes horaires du 24, du 25 et du 31 décembre, puis refais dans un mois le test « où acheter <ton produit> à <ta ville> »." },
+  argument: { reel: "p/Dgvhl3dDAOy", titrePoints: "Les 5 phrases", points: ["Le problème de ton client, avec ses mots.", "Ce que ce problème lui coûte.", "Ta solution, simplement.", "La preuve.", "L'étape suivante, facile à accepter."] },
+  premier: { reel: "p/DgjxujuigNW", titrePoints: "Les 5 tâches", points: ["Relancer tes devis.", "Saisir tes factures.", "Trier tes mails.", "Répondre aux nouveaux prospects.", "Répondre aux avis Google."],
+    commencer: "Note pendant une semaine le temps que te prend chacune, et automatise la plus longue." },
+  vitrine: { titrePoints: "Les 3 consignes", points: ["Modifie uniquement l'objet sélectionné : [le carton derrière le produit]. Remplace-le par : [un mur clair]. Ne change rien d'autre : produit, couleur, étiquette, lumière et cadrage restent identiques.", "Isole [le produit] et rends tout le fond transparent. Garde des contours nets. Ne change ni la couleur ni les proportions du produit. S'il manque un morceau, dis-le-moi au lieu de l'inventer.", "Prépare trois versions de cette image : 16:9 pour mon site, 1:1 pour une publication, 9:16 pour une story. Le produit reste entier, centré, à la même taille. Étends seulement le décor."],
+    commencer: "Importe une photo dans Gemini et teste la première consigne. Garde toujours l'original." },
+  rappel: { reel: "reel/Dg8hCjoBtuf", commencer: "Ajoute l'adresse de tes clients comme invités à tes prochains rendez-vous, importe le flux, puis crée un rendez-vous d'essai pour demain." },
+  tri: { reel: "reel/Dgwm3iwBKnH", titrePoints: "Les 5 libellés", points: ["Urgent", "Clients", "Factures", "Pub", "À vérifier"],
+    commencer: "Crée les 5 libellés dans Gmail, importe le flux et laisse-le une semaine en rodage." },
+  avis: { reel: "reel/DgrdR0DNRRm", commencer: "Réponds dès aujourd'hui à la main aux avis restés sans réponse, et fais ta demande d'accès en parallèle." },
+  humain: { reel: "reel/Dgs9aI4If58", titrePoints: "Les 3 outils", points: ["Impeccable repère les manies de design des sites faits par IA.", "LanguageTool relit tes textes en français.", "Lighthouse note ta page : performance, accessibilité, référencement. Il est déjà dans Chrome."],
+    commencer: "Lance Lighthouse sur ta page d'accueil aujourd'hui, c'est le plus simple." },
+  leads: { reel: "reel/DgmTvgZuxNo", commencer: "Crée ta page de réservation, puis fais-toi une demande d'essai." },
+  robots: { reel: "reel/DghDOYpB-WU", titrePoints: "Les 5 agents", points: ["Trier tes mails (n8n).", "Préparer les réponses clients en brouillon (Make).", "Faire la fiche d'un prospect avant l'appel (ChatGPT).", "Saisir les factures (Zapier).", "Relancer les devis en brouillon (n8n)."],
+    commencer: "Un seul agent, celui de ta tâche la plus longue, testé une semaine sur de fausses données." },
+  facture: { reel: "reel/DgdYI01iXOc", commencer: "Un seul fournisseur, une semaine de test, puis tous les autres." },
+  relance: { reel: "reel/DgcK0vfJBQh", commencer: "Mets tes devis en cours dans un tableau, puis teste le flux sur une seule ligne." },
+  phrases: { reel: "reel/Dg8dmvUhyDq", titrePoints: "Les 5 phrases", points: ["Pose-moi 3 questions avant de répondre.", "Explique comme à un enfant de 10 ans.", "Critique ta réponse, puis corrige-la.", "Réponds en tableau.", "Écris comme un humain, sans jargon."],
+    commencer: "La première, sur le prochain mail que tu dois écrire." },
+  regle: { reel: "reel/DgS-AglqoAs", titrePoints: "Les 4 points", points: ["Il dit qu'il est une IA.", "Dès le premier échange.", "Dans la conversation.", "Il dit la vérité si on lui demande."],
+    commencer: "Relis le premier message de ton chatbot aujourd'hui." },
+  outil: { reel: "reel/DgSB7BzBzrN", commencer: "Un seul petit outil, décrit en cinq lignes, testé une semaine avec de fausses données." },
+  youtube: { reel: "reel/DgRujbqh583", commencer: "Une vidéo qui répond à une vraie question de tes clients, avec un titre qui la dit clairement." },
+  local: { reel: "reel/DgMpJwHuOR4", commencer: "Qwen3.5 9B si ta carte graphique a 8 Go, Qwen3.5 4B si ton ordinateur n'a que 8 Go de mémoire au total." },
+  video: { reel: "reel/DgIUJYfO8l9", commencer: "FramePack si tu as un PC portable, ComfyUI si tu veux tout tester au même endroit." }
+};
