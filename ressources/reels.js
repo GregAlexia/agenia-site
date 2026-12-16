@@ -44,6 +44,10 @@
     document.getElementById("liens").appendChild(listeLiens(fiche.liens));
     document.getElementById("audit").href =
       "https://n8n.srv843744.hstgr.cloud/webhook/audit-agenia?src=" + fiche.code + "-ressources";
+    if (fiche.prompt) {
+      document.getElementById("prompt").textContent = fiche.prompt;
+      document.getElementById("blocPrompt").hidden = false;
+    }
     document.querySelector('input[name="ressource"]').value = "Reel " + fiche.code.toUpperCase();
   }
   document.getElementById("fiche").hidden = !fiche;

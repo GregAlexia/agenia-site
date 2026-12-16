@@ -14,6 +14,20 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "visible", titre: "Ta boutique citée par l'IA : 4 gestes avant Noël",
+      resume: "Horaires de fêtes, fiche d'établissement, avis et conseils de Google pour les réponses IA.",
+      limite: "Rien ne garantit d'être cité. Pas d'avis contre un cadeau : c'est contraire aux règles de Google.",
+      liens: [["Tes horaires de fêtes", "https://support.google.com/business/answer/6303076?hl=fr"], ["Remplir ta fiche d'établissement", "https://support.google.com/business/answer/10515606?hl=fr"], ["Répondre aux avis", "https://support.google.com/business/answer/3474050?hl=fr"], ["Google : les réponses IA (en anglais)", "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"]] },
+    { code: "argument", titre: "Ton argumentaire commercial en 5 phrases",
+      resume: "Le prompt à copier : remplace ce qui est entre crochets, puis colle-le dans ton assistant IA.",
+      limite: "Relis chaque phrase, vérifie chaque chiffre et ne colle aucune donnée personnelle de client.",
+      prompt: "Tu es directeur commercial dans une PME française. Écris l'argumentaire de mon entreprise.\n[MON ENTREPRISE] activité, ville, taille\n[CE QUE JE VENDS] produit ou service\n[MON CLIENT IDÉAL] métier, taille, situation\n[SON PROBLÈME] ce qui lui coûte du temps ou de l'argent\n[CE QUI ME DISTINGUE] 2 ou 3 faits concrets\n[MA PREUVE] un chiffre ou un client réel\nÉcris 5 phrases, une par rôle : 1. son problème, avec ses mots ; 2. ce que ce problème lui coûte ; 3. ma solution, simplement ; 4. la preuve ; 5. l'étape suivante, facile à accepter.\nRègles : 25 mots maximum par phrase, vouvoiement, ni jargon ni superlatif. N'invente aucun chiffre : s'il manque une info, écris [À COMPLÉTER]. Puis réponds en 2 phrases à « c'est trop cher ».",
+      liens: [["Mistral (offre gratuite)", "https://chat.mistral.ai/chat"]] },
+    { code: "premier", titre: "Les 5 tâches à automatiser en premier",
+      resume: "Devis, factures, mails, prospects, avis : le point de départ n8n de chacune.",
+      limite: "Chaque flux se relit au début, et l'IA demande une clé payante ou un modèle gratuit en local.",
+      fichiers: [flux("facture")],
+      liens: [["Relancer tes devis (brouillon Gmail)", n8n + "app-nodes/n8n-nodes-base.gmail/draft-operations"], ["Trier tes mails", n8n + "cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier"], ["Répondre aux nouveaux prospects", n8n + "core-nodes/n8n-nodes-base.formtrigger"], ["Répondre aux avis Google", n8n + "trigger-nodes/n8n-nodes-base.googlebusinessprofiletrigger"], ["Les éditions de n8n", "https://docs.n8n.io/choose-how-to-use-n8n"]] },
     { code: "vitrine", titre: "Tes photos produits retouchées avec Gemini",
       resume: "Trois consignes à coller dans Gemini : retoucher un objet, détourer, décliner en trois formats.",
       limite: "Le décor oui, le produit jamais. Garde l'original et relis les prix et les textes.",
@@ -87,5 +101,5 @@
   ];
 
   // Mots-clés de carrousels ou de variantes qui mènent à la même fiche.
-  window.AgeniaAlias = { github: "video", prospect: "leads", libelle: "tri", premier: "facture" };
+  window.AgeniaAlias = { github: "video", prospect: "leads", libelle: "tri" };
 })();

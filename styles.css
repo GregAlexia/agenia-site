@@ -712,3 +712,4 @@ a.demo__ouvrir { text-decoration: none; text-align: center; }
 .res-pile { display: flex; flex-direction: column; gap: 16px; }
 .res-pile .res-card__title { margin-top: 0; }
 .res-article__inner > .brand { display: inline-block; margin-bottom: 24px; }
+.res-prompt { white-space: pre-wrap; overflow-wrap: anywhere; padding: 20px; border-radius: var(--radius-sm); background: var(--surface); font-size: .95rem; }
