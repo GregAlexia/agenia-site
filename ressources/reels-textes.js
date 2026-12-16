@@ -32,3 +32,11 @@ window.AgeniaTextes = {
   local: { reel: "reel/DgMpJwHuOR4", commencer: "Qwen3.5 9B si ta carte graphique a 8 Go, Qwen3.5 4B si ton ordinateur n'a que 8 Go de mémoire au total." },
   video: { reel: "reel/DgIUJYfO8l9", commencer: "FramePack si tu as un PC portable, ComfyUI si tu veux tout tester au même endroit." }
 };
+
+/* Parcours de la rubrique Formations : des codes de fiches, dans l'ordre de lecture. */
+window.AgeniaParcours = [
+  { id: "debuter", titre: "Bien utiliser l'IA", resume: "Poser les bonnes consignes, puis choisir tes outils.", lecons: ["phrases", "argument", "local", "outil"] },
+  { id: "administratif", titre: "Automatiser ton administratif", resume: "Mails, factures, rendez-vous et devis, une tâche après l'autre.", lecons: ["premier", "tri", "facture", "rappel", "relance"] },
+  { id: "clients", titre: "Trouver et garder tes clients", resume: "Ne plus perdre de prospect, répondre aux avis, être trouvé.", lecons: ["leads", "relance", "avis", "visible", "youtube"] },
+  { id: "image", titre: "Soigner ton image en ligne", resume: "Photos, vidéos, site et chatbot.", lecons: ["vitrine", "video", "humain", "regle"] }
+];

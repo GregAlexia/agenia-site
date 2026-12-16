@@ -80,18 +80,42 @@
   });
 
   /* ---- Liste ---- */
-  fiches.forEach(function (f) {
+  var creerCarte = function (f, rang) {
     var t = textes[f.code] || {};
     var carte = el("a", "bib-carte");
     carte.href = "reels.html?r=" + f.code;
-    carte.appendChild(el("span", "bib-icone" + (t.reel ? " est-video" : ""), t.reel ? "▶" : "≡"));
+    carte.appendChild(el("span", "bib-icone" + (t.reel ? " est-video" : ""), rang || (t.reel ? "▶" : "≡")));
     var bloc = el("span", "bib-carte__texte");
     bloc.appendChild(el("strong", null, f.titre));
     bloc.appendChild(el("span", "bib-extrait", f.resume));
     bloc.appendChild(el("span", "bib-genre", (t.reel ? "Vidéo et article" : "Article") + (f.fichiers ? " · fichiers à télécharger" : "")));
     carte.appendChild(bloc);
-    parId("grille").appendChild(carte);
+    return carte;
+  };
+  fiches.forEach(function (f) { parId("grille").appendChild(creerCarte(f)); });
+
+  /* ---- Formations : un parcours est une suite ordonnée de ressources. ---- */
+  var parcours = window.AgeniaParcours || [];
+  var parCode = function (code) { return fiches.filter(function (f) { return f.code === code; })[0]; };
+  var choisi = parcours.filter(function (p) { return p.id === parametres.get("p"); })[0];
+  parcours.forEach(function (p) {
+    var bloc = el("a", "bib-formation bib-parcours " + p.id);
+    bloc.href = "reels.html?v=formations&p=" + p.id;
+    bloc.appendChild(el("p", "bib-etiquette", p.lecons.length + " leçons · gratuit"));
+    bloc.appendChild(el("h2", null, p.titre));
+    bloc.appendChild(el("p", null, p.resume));
+    bloc.appendChild(el("p", "bib-commencer", "▶ Commencer"));
+    parId("parcours").appendChild(bloc);
   });
+  if (choisi) {
+    parId("catalogue").hidden = true;
+    parId("detail").hidden = false;
+    parId("pTitre").textContent = choisi.titre;
+    parId("pResume").textContent = choisi.resume;
+    choisi.lecons.filter(parCode).forEach(function (code, i) {
+      parId("lecons").appendChild(creerCarte(parCode(code), String(i + 1)));
+    });
+  }
 
   /* ---- Article ---- */
   var zone = parId("telechargements");

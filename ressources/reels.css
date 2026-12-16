@@ -50,3 +50,12 @@ html[data-mode="sombre"] .bib .btn--primary:hover { background: #d3ccbc; }
   .bib-main { padding: 24px 16px 60px; }
   .bib-tete { padding: 10px 16px; }
 }
+.bib-parcours { display: block; color: #fff; background: #3b3128; }
+.bib-parcours:hover { filter: brightness(1.15); }
+.bib-parcours.debuter { background: #6b2f1b; }
+.bib-parcours.administratif { background: #3a2470; }
+.bib-parcours.clients { background: #1f4a37; }
+.bib-parcours.image { background: #1f3a5c; }
+.bib-parcours h2 { color: inherit; }
+.bib-parcours p { color: rgba(255, 255, 255, .82); }
+.bib-parcours .bib-commencer { margin: 12px 0 0; font: 600 .9rem var(--font-ui); }
