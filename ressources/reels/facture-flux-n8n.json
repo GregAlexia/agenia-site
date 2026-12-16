@@ -1,0 +1,329 @@
+{
+ "name": "AgenIA — Saisie automatique des factures",
+ "nodes": [
+  {
+   "id": "3433e7a7-1d65-422a-99ee-c97786956a10",
+   "name": "Nouvelle facture dans Gmail",
+   "type": "n8n-nodes-base.gmailTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    0,
+    112
+   ],
+   "parameters": {
+    "pollTimes": {
+     "item": [
+      {
+       "mode": "everyX",
+       "value": 5,
+       "unit": "minutes"
+      }
+     ]
+    },
+    "simple": false,
+    "filters": {
+     "q": "has:attachment filename:pdf (facture OR invoice)",
+     "readStatus": "both"
+    },
+    "options": {
+     "downloadAttachments": true,
+     "dataPropertyAttachmentsPrefixName": "attachment_"
+    }
+   }
+  },
+  {
+   "id": "1005781f-d1b8-4691-9775-0987a992ff33",
+   "name": "Lire le PDF",
+   "type": "n8n-nodes-base.extractFromFile",
+   "typeVersion": 1.2,
+   "position": [
+    224,
+    112
+   ],
+   "parameters": {
+    "operation": "pdf",
+    "binaryPropertyName": "attachment_0"
+   }
+  },
+  {
+   "id": "c8648e34-eb7e-45dd-8d9d-f8bc12f1fef7",
+   "name": "Extraire les champs",
+   "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+   "typeVersion": 1.2,
+   "position": [
+    448,
+    112
+   ],
+   "parameters": {
+    "text": "={{ $json.text }}",
+    "schemaType": "fromAttributes",
+    "attributes": {
+     "attributes": [
+      {
+       "name": "fournisseur",
+       "type": "string",
+       "description": "Nom de l'entreprise qui émet la facture. Vide si absent."
+      },
+      {
+       "name": "numero",
+       "type": "string",
+       "description": "Numéro de la facture. Vide si absent."
+      },
+      {
+       "name": "date_facture",
+       "type": "string",
+       "description": "Date de la facture au format JJ/MM/AAAA. Vide si absente."
+      },
+      {
+       "name": "montant_ht",
+       "type": "number",
+       "description": "Total hors taxe en euros. Vide si absent."
+      },
+      {
+       "name": "tva",
+       "type": "number",
+       "description": "Montant total de la TVA en euros. Vide si absent."
+      },
+      {
+       "name": "montant_ttc",
+       "type": "number",
+       "description": "Total toutes taxes comprises en euros. Vide si absent."
+      }
+     ]
+    },
+    "options": {
+     "systemPromptTemplate": "Tu extrais des informations d'une facture française. Si une information n'est pas dans le texte, laisse le champ vide : n'invente jamais une valeur."
+    }
+   }
+  },
+  {
+   "id": "dd0d262c-01e0-4ecd-af4c-811ff7e2a582",
+   "name": "Modèle Mistral",
+   "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+   "typeVersion": 1,
+   "position": [
+    528,
+    336
+   ],
+   "parameters": {
+    "model": "mistral-small-latest",
+    "options": {
+     "temperature": 0
+    }
+   }
+  },
+  {
+   "id": "6d31dab9-d9f5-4db9-a3c4-a7c113ecb62d",
+   "name": "Préparer la ligne",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    800,
+    112
+   ],
+   "parameters": {
+    "jsCode": "// Une ligne par facture, avec un contrôle simple : hors taxe + TVA doit faire le TTC (à 2 centimes près).\n// Le lien ouvre le mail d'origine, pour relire la facture avant de payer.\n// Un champ vide reste vide : Number('') vaudrait 0 et ferait passer un montant manquant pour un montant nul.\nconst nombre = (v) => (v === '' || v === null || v === undefined ? NaN : Number(v));\nreturn $input.all().map((it, i) => {\n  const c = it.json.output || {};\n  const mail = $('Nouvelle facture dans Gmail').itemMatching(i).json;\n  const ht = nombre(c.montant_ht), tva = nombre(c.tva), ttc = nombre(c.montant_ttc);\n  const coherent = [ht, tva, ttc].every(Number.isFinite) && Math.abs(ht + tva - ttc) <= 0.02;\n  return { json: {\n    recue_le: new Date().toLocaleDateString('fr-FR'),\n    fournisseur: c.fournisseur || '',\n    numero: c.numero || '',\n    date_facture: c.date_facture || '',\n    montant_ht: Number.isFinite(ht) ? ht : '',\n    tva: Number.isFinite(tva) ? tva : '',\n    montant_ttc: Number.isFinite(ttc) ? ttc : '',\n    controle: coherent ? 'OK' : 'À vérifier',\n    verifiee: '',\n    lien_mail: 'https://mail.google.com/mail/u/0/#all/' + (mail.id || '')\n  } };\n});"
+   }
+  },
+  {
+   "id": "c94942ae-9642-491a-9399-c2729585246c",
+   "name": "Ajouter au tableau",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    1024,
+    112
+   ],
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "COLLE ICI L’ADRESSE DE TON TABLEAU GOOGLE SHEETS"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Factures"
+    },
+    "columns": {
+     "mappingMode": "autoMapInputData",
+     "value": {},
+     "schema": [
+      {
+       "id": "recue_le",
+       "displayName": "recue_le",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "fournisseur",
+       "displayName": "fournisseur",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "numero",
+       "displayName": "numero",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "date_facture",
+       "displayName": "date_facture",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "montant_ht",
+       "displayName": "montant_ht",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "tva",
+       "displayName": "tva",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "montant_ttc",
+       "displayName": "montant_ttc",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "controle",
+       "displayName": "controle",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "verifiee",
+       "displayName": "verifiee",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "lien_mail",
+       "displayName": "lien_mail",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "USER_ENTERED"
+    }
+   }
+  },
+  {
+   "id": "0977c29d-8a05-4205-8a25-f307944c28b9",
+   "name": "Mode d'emploi",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -32,
+    -300
+   ],
+   "parameters": {
+    "content": "## Saisie automatique des factures (AgenIA)\n1. Branche ton compte Gmail sur le premier nœud ; ajuste la recherche (par exemple un seul fournisseur : `from:compta@fournisseur.fr has:attachment filename:pdf`).\n2. Branche une clé d'IA sur « Modèle Mistral » (ou remplace-le par OpenAI, Claude ou Ollama en local).\n3. Crée un tableau Google Sheets avec un onglet « Factures » et ces colonnes en ligne 1 : recue_le, fournisseur, numero, date_facture, montant_ht, tva, montant_ttc, controle, verifiee, lien_mail ; colle son adresse dans « Ajouter au tableau ».\n4. Teste avec la facture d'exemple, puis active le flux.\n\nLimites : une facture scannée (photo) n'a pas de texte, il faut d'abord une reconnaissance de caractères. Seule la première pièce jointe PDF de chaque mail est lue. Relis chaque ligne avant de payer : la colonne « controle » signale quand HT + TVA ne fait pas le TTC.",
+    "color": 4,
+    "width": 1184,
+    "height": 280
+   }
+  }
+ ],
+ "connections": {
+  "Nouvelle facture dans Gmail": {
+   "main": [
+    [
+     {
+      "node": "Lire le PDF",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Lire le PDF": {
+   "main": [
+    [
+     {
+      "node": "Extraire les champs",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Extraire les champs": {
+   "main": [
+    [
+     {
+      "node": "Préparer la ligne",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Modèle Mistral": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Extraire les champs",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer la ligne": {
+   "main": [
+    [
+     {
+      "node": "Ajouter au tableau",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}

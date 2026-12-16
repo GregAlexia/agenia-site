@@ -1,0 +1,277 @@
+{
+ "name": "AgenIA — Plus aucun prospect oublié",
+ "nodes": [
+  {
+   "id": "e5df9b66-8ad3-42a8-9df4-85144e3635bd",
+   "name": "Nouvelle demande (formulaire)",
+   "type": "n8n-nodes-base.formTrigger",
+   "typeVersion": 2.7,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "authentication": "none",
+    "formTitle": "Demande de contact",
+    "formDescription": "Laissez-nous vos coordonnées et votre besoin : vous recevez une réponse rapidement, avec un lien pour choisir un créneau.",
+    "formFields": {
+     "values": [
+      {
+       "fieldLabel": "Nom",
+       "fieldName": "nom",
+       "fieldType": "text",
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Email",
+       "fieldName": "email",
+       "fieldType": "email",
+       "requiredField": true
+      },
+      {
+       "fieldLabel": "Entreprise",
+       "fieldName": "entreprise",
+       "fieldType": "text"
+      },
+      {
+       "fieldLabel": "Téléphone",
+       "fieldName": "telephone",
+       "fieldType": "text"
+      },
+      {
+       "fieldLabel": "Votre besoin",
+       "fieldName": "besoin",
+       "fieldType": "textarea",
+       "requiredField": true
+      }
+     ]
+    },
+    "responseMode": "onReceived",
+    "options": {
+     "appendAttribution": false,
+     "buttonLabel": "Envoyer",
+     "path": "demande-contact",
+     "ignoreBots": true,
+     "respondWithOptions": {
+      "values": {
+       "respondWith": "text",
+       "formSubmittedText": "Merci, votre demande est bien reçue. Un mail de réponse va suivre."
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "ea157f06-f23e-4541-8546-a7f1c10bba13",
+   "name": "Préparer la réponse",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    224,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// À personnaliser : ton lien de prise de rendez-vous (Google Agenda, Calendly, zcal…) et ta signature.\nconst LIEN_RDV = 'COLLE ICI TON LIEN DE PRISE DE RENDEZ-VOUS';\nconst SIGNATURE = 'COLLE ICI TA SIGNATURE (prénom, entreprise, téléphone)';\n\n// La réponse dit clairement qu'elle est automatique : le prospect sait qu'il n'a pas encore parlé à quelqu'un.\n// Une adresse douteuse ne bloque rien, mais la ligne est marquée « À vérifier ».\nconst emailValide = (e) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String(e || '').trim());\nreturn $input.all().map((it) => {\n  const d = it.json;\n  const prenom = String(d.nom || '').trim().split(/\\s+/)[0] || '';\n  const besoin = String(d.besoin || '').trim();\n  const objet = 'Votre demande' + (d.entreprise ? ' pour ' + d.entreprise : '') + ' : choisissez un créneau';\n  const message = [\n    'Bonjour ' + prenom + ',',\n    '',\n    'Merci pour votre message. Ceci est une réponse automatique : nous avons bien reçu votre demande et nous la lisons en personne.',\n    '',\n    'Vous nous avez écrit : « ' + besoin.slice(0, 300) + (besoin.length > 300 ? '…' : '') + ' »',\n    '',\n    'Pour en parler de vive voix, choisissez directement un créneau qui vous convient :',\n    LIEN_RDV,\n    '',\n    'À très vite,',\n    SIGNATURE\n  ].join('\\n');\n  return { json: {\n    recue_le: d.submittedAt || new Date().toISOString(),\n    nom: d.nom || '',\n    email: String(d.email || '').trim(),\n    entreprise: d.entreprise || '',\n    telephone: d.telephone || '',\n    besoin: besoin,\n    controle: emailValide(d.email) ? 'OK' : 'À vérifier',\n    statut: 'brouillon prêt',\n    rdv_pris: '',\n    objet: objet,\n    message: message\n  } };\n});"
+   }
+  },
+  {
+   "id": "5127a4ba-090d-4c8e-81d2-8ab9c652cc6b",
+   "name": "Noter la demande",
+   "type": "n8n-nodes-base.googleSheets",
+   "typeVersion": 4.7,
+   "position": [
+    448,
+    0
+   ],
+   "parameters": {
+    "resource": "sheet",
+    "operation": "append",
+    "documentId": {
+     "__rl": true,
+     "mode": "url",
+     "value": "COLLE ICI L’ADRESSE DE TON TABLEAU GOOGLE SHEETS"
+    },
+    "sheetName": {
+     "__rl": true,
+     "mode": "name",
+     "value": "Demandes"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "recue_le": "={{ $json.recue_le }}",
+      "nom": "={{ $json.nom }}",
+      "email": "={{ $json.email }}",
+      "entreprise": "={{ $json.entreprise }}",
+      "telephone": "={{ $json.telephone }}",
+      "besoin": "={{ $json.besoin }}",
+      "controle": "={{ $json.controle }}",
+      "statut": "={{ $json.statut }}",
+      "rdv_pris": "={{ $json.rdv_pris }}"
+     },
+     "schema": [
+      {
+       "id": "recue_le",
+       "displayName": "recue_le",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "nom",
+       "displayName": "nom",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "email",
+       "displayName": "email",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "entreprise",
+       "displayName": "entreprise",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "telephone",
+       "displayName": "telephone",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "besoin",
+       "displayName": "besoin",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "controle",
+       "displayName": "controle",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "statut",
+       "displayName": "statut",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "rdv_pris",
+       "displayName": "rdv_pris",
+       "type": "string",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {
+     "cellFormat": "RAW"
+    }
+   }
+  },
+  {
+   "id": "83c8f2d8-943a-44c1-906d-a2690b35482b",
+   "name": "Créer le brouillon de réponse",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    672,
+    0
+   ],
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $('Préparer la réponse').item.json.objet }}",
+    "emailType": "text",
+    "message": "={{ $('Préparer la réponse').item.json.message }}",
+    "options": {
+     "sendTo": "={{ $('Préparer la réponse').item.json.email }}"
+    }
+   }
+  },
+  {
+   "id": "ceaff8ee-07a3-40ab-9ff1-7f75c875089a",
+   "name": "Mode d'emploi",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -32,
+    -420
+   ],
+   "parameters": {
+    "content": "## Plus aucun prospect oublié (AgenIA)\n1. Ouvre « Préparer la réponse » : colle ton lien de prise de rendez-vous et ta signature.\n2. Crée un tableau Google Sheets avec un onglet « Demandes » et ces colonnes en ligne 1 : recue_le, nom, email, entreprise, telephone, besoin, controle, statut, rdv_pris ; colle son adresse dans « Noter la demande » et branche ton compte Google.\n3. Branche ton compte Gmail sur « Créer le brouillon de réponse ».\n4. Teste le formulaire (adresse de test), puis active le flux et mets l'adresse de production du formulaire sur ton site.\n\nRien ne part tout seul : chaque réponse arrive en brouillon dans Gmail, tu la relis et tu cliques sur Envoyer. Quand tu es sûr du texte, tu peux remplacer le brouillon par un envoi (opération « Send ») — à toi de décider.\nLimites : le flux ne lit que les demandes faites par ce formulaire ; il ne relance pas tout seul ceux qui ne prennent pas rendez-vous.",
+    "color": 4,
+    "width": 900,
+    "height": 380
+   }
+  }
+ ],
+ "connections": {
+  "Nouvelle demande (formulaire)": {
+   "main": [
+    [
+     {
+      "node": "Préparer la réponse",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer la réponse": {
+   "main": [
+    [
+     {
+      "node": "Noter la demande",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Noter la demande": {
+   "main": [
+    [
+     {
+      "node": "Créer le brouillon de réponse",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}

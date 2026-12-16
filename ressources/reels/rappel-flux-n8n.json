@@ -1,0 +1,139 @@
+{
+ "name": "AgenIA — Série · RAPPEL (modèle offert)",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "days",
+       "daysInterval": 1,
+       "triggerAtHour": 18,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   },
+   "name": "Chaque soir à 18 h",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "event",
+    "operation": "getAll",
+    "calendar": {
+     "__rl": true,
+     "mode": "id",
+     "value": "primary"
+    },
+    "returnAll": true,
+    "timeMin": "={{ $now.setZone('Europe/Paris').plus({ days: 1 }).startOf('day').toISO() }}",
+    "timeMax": "={{ $now.setZone('Europe/Paris').plus({ days: 1 }).endOf('day').toISO() }}",
+    "options": {
+     "orderBy": "startTime",
+     "recurringEventHandling": "expand"
+    }
+   },
+   "name": "Rendez-vous de demain",
+   "type": "n8n-nodes-base.googleCalendar",
+   "typeVersion": 1.4,
+   "position": [
+    224,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Réglages : à adapter\nconst NOM = 'Ton entreprise';          // signature du rappel\nconst LIEN_POUR_DECALER = '';          // ton lien de prise de rendez-vous ; vide = un mail de réponse prérempli\nconst MOT_SANS_RAPPEL = '#pasderappel'; // écris-le dans la description d'un rendez-vous pour ne pas le rappeler\n\nconst sortie = [];\nconst dejaVus = new Set();\nfor (const item of $input.all()) {\n  const ev = item.json;\n  if (!ev || ev.status === 'cancelled') continue;\n  if (!ev.start || !ev.start.dateTime) continue; // journée entière : pas de rappel\n  if ((ev.description || '').includes(MOT_SANS_RAPPEL)) continue;\n  const debut = DateTime.fromISO(ev.start.dateTime).setZone('Europe/Paris').setLocale('fr');\n  const jour = debut.toFormat('cccc d LLLL');\n  const heure = debut.toFormat(\"HH'h'mm\");\n  const titre = ev.summary || 'notre rendez-vous';\n  const organisateur = (ev.organizer && ev.organizer.email) || (ev.creator && ev.creator.email) || '';\n  for (const invite of (ev.attendees || [])) {\n    if (!invite.email || invite.self || invite.organizer || invite.resource) continue;\n    if (invite.responseStatus === 'declined') continue;\n    const cle = ev.id + '|' + invite.email.toLowerCase();\n    if (dejaVus.has(cle)) continue; // un seul rappel par invité et par rendez-vous\n    dejaVus.add(cle);\n    const sujetDecaler = encodeURIComponent('Décaler notre rendez-vous du ' + jour + ' à ' + heure);\n    const lien = LIEN_POUR_DECALER || ('mailto:' + organisateur + '?subject=' + sujetDecaler);\n    const prenom = invite.displayName ? ' ' + invite.displayName.split(' ')[0] : '';\n    sortie.push({ json: {\n      destinataire: invite.email,\n      sujet: 'Rappel : ' + titre + ' demain à ' + heure,\n      message: '<p>Bonjour' + prenom + ',</p>'\n        + '<p>Petit rappel : nous avons rendez-vous <strong>demain, ' + jour + ', à ' + heure + '</strong> (' + titre + ').</p>'\n        + (ev.location ? '<p>Adresse : ' + ev.location + '</p>' : '')\n        + '<p>Un empêchement ? <a href=\"' + lien + '\">Proposez-moi un autre créneau</a> en un clic.</p>'\n        + '<p>À demain,<br>' + NOM + '</p>',\n      rendez_vous: titre, heure\n    }});\n  }\n}\nreturn sortie;"
+   },
+   "name": "Un rappel par invité",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    448,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.sujet }}",
+    "emailType": "html",
+    "message": "={{ $json.message }}",
+    "options": {
+     "sendTo": "={{ $json.destinataire }}"
+    }
+   },
+   "name": "Brouillon du rappel (tu valides)",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    672,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "content": "## Rappel la veille (épisode 5, AgenIA)\n\nChaque soir à 18 h : lit les rendez-vous de demain dans Google Agenda et prépare **un seul rappel par invité**, en **brouillon Gmail**, avec un lien pour décaler.\n\nRien n'est envoyé : ouvre tes brouillons, relis, envoie.\n\n1. Branche Google Agenda et Gmail.\n2. Dans « Un rappel par invité », mets ton nom et, si tu en as un, ton lien de prise de rendez-vous.\n3. Active le flux.\n\nPas de rappel pour un rendez-vous ? Écris #pasderappel dans sa description.",
+    "color": 5,
+    "width": 832,
+    "height": 224
+   },
+   "name": "Note",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -32,
+    -96
+   ]
+  }
+ ],
+ "connections": {
+  "Chaque soir à 18 h": {
+   "main": [
+    [
+     {
+      "node": "Rendez-vous de demain",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Rendez-vous de demain": {
+   "main": [
+    [
+     {
+      "node": "Un rappel par invité",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Un rappel par invité": {
+   "main": [
+    [
+     {
+      "node": "Brouillon du rappel (tu valides)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Europe/Paris"
+ },
+ "pinData": {}
+}

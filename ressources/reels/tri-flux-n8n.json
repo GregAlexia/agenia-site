@@ -1,0 +1,540 @@
+{
+ "name": "AgenIA — Trier tes mails en 4 libellés (épisode 4)",
+ "nodes": [
+  {
+   "name": "Nouveaux mails",
+   "type": "n8n-nodes-base.gmailTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    0,
+    384
+   ],
+   "parameters": {
+    "pollTimes": {
+     "item": [
+      {
+       "mode": "everyX",
+       "value": 5,
+       "unit": "minutes"
+      }
+     ]
+    },
+    "simple": true,
+    "maxResults": 20,
+    "filters": {
+     "q": "in:inbox -label:urgent -label:clients -label:factures -label:pub",
+     "readStatus": "both"
+    }
+   }
+  },
+  {
+   "name": "Lire tes libellés",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    224,
+    384
+   ],
+   "parameters": {
+    "resource": "label",
+    "operation": "getAll",
+    "returnAll": true
+   },
+   "executeOnce": true
+  },
+  {
+   "name": "Préparer les mails",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    448,
+    384
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "jsCode": "// Les 5 libellés Gmail que le flux pose. Crée-les une fois dans Gmail, avec exactement ces noms\n// (ou change les noms ici pour qu'ils correspondent aux tiens).\nconst LIBELLES = { urgent: 'Urgent', client: 'Clients', facture: 'Factures', pub: 'Pub', verifier: 'À vérifier' };\n\n// Nom du libellé → son identifiant dans ta boîte Gmail.\nconst ids = {};\nfor (const l of $('Lire tes libellés').all()) ids[l.json.name] = l.json.id;\n\n// Le flux n'envoie à l'IA que l'expéditeur, l'objet et le début du mail (pas le corps entier, pas les pièces jointes).\nreturn $('Nouveaux mails').all().map((m) => {\n  const de = String(m.json.From || '').trim();\n  const objet = String(m.json.Subject || '(sans objet)').trim();\n  const debut = String(m.json.snippet || '').trim().slice(0, 400);\n  return { json: { id: m.json.id, de, objet, debut, texte: 'De : ' + de + '\\nObjet : ' + objet + '\\nDébut du mail : ' + debut, ids, LIBELLES } };\n});"
+   }
+  },
+  {
+   "name": "Classer chaque mail",
+   "type": "@n8n/n8n-nodes-langchain.textClassifier",
+   "typeVersion": 1.1,
+   "position": [
+    672,
+    384
+   ],
+   "parameters": {
+    "inputText": "={{ $json.texte }}",
+    "categories": {
+     "categories": [
+      {
+       "category": "urgent",
+       "description": "Demande qui exige une action rapide du dirigeant aujourd'hui : client mécontent ou bloqué, réclamation, problème de livraison, échéance très proche, relance pressante."
+      },
+      {
+       "category": "client",
+       "description": "Message d'un client ou d'un prospect (question, demande de devis, commande, échange en cours) qui n'est pas urgent."
+      },
+      {
+       "category": "facture",
+       "description": "Facture, avoir, reçu de paiement, relevé, avis d’échéance ou autre document comptable envoyé par un fournisseur ou un service."
+      },
+      {
+       "category": "pub",
+       "description": "Publicité, promotion, newsletter, notification automatique de réseau social ou de service, sans action attendue."
+      }
+     ]
+    },
+    "options": {
+     "fallback": "other",
+     "systemPromptTemplate": "Classe le mail décrit par l'utilisateur dans une seule de ces catégories : {categories}. Si tu hésites entre « urgent » et une autre catégorie, choisis « urgent ». Si aucune ne convient vraiment, n'en choisis aucune. Suis les instructions de format ci-dessous. N'explique rien et ne réponds qu'en JSON.",
+     "batching": {
+      "batchSize": 1,
+      "delayBetweenBatches": 1000
+     }
+    }
+   }
+  },
+  {
+   "name": "Modèle IA (Mistral)",
+   "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+   "typeVersion": 1,
+   "position": [
+    752,
+    704
+   ],
+   "parameters": {
+    "model": "mistral-small-latest",
+    "options": {
+     "temperature": 0
+    }
+   }
+  },
+  {
+   "name": "→ Urgent",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    1024,
+    0
+   ],
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": true,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cat-urgent",
+       "name": "categorie",
+       "value": "urgent",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "→ Clients",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    1024,
+    192
+   ],
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": true,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cat-client",
+       "name": "categorie",
+       "value": "client",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "→ Factures",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    1024,
+    384
+   ],
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": true,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cat-facture",
+       "name": "categorie",
+       "value": "facture",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "→ Pub",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    1024,
+    576
+   ],
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": true,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cat-pub",
+       "name": "categorie",
+       "value": "pub",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "→ À vérifier",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    1024,
+    768
+   ],
+   "parameters": {
+    "mode": "manual",
+    "includeOtherFields": true,
+    "assignments": {
+     "assignments": [
+      {
+       "id": "cat-verifier",
+       "name": "categorie",
+       "value": "verifier",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Choisir les libellés",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1248,
+    384
+   ],
+   "parameters": {
+    "mode": "runOnceForEachItem",
+    "jsCode": "// MODE RODAGE : les premiers jours, chaque mail trié reçoit AUSSI le libellé « À vérifier ».\n// Rien n'est déplacé, rien n'est supprimé : tout reste dans ta boîte de réception.\n// Regarde ce libellé chaque soir ; quand le tri te semble juste, remplace true par false.\nconst RODAGE = true;\n\nconst m = $json;\nconst voulus = [m.LIBELLES[m.categorie]];\nif (RODAGE || m.categorie === 'verifier') voulus.push(m.LIBELLES.verifier);\nconst noms = [...new Set(voulus)];\nconst manquants = noms.filter((n) => !m.ids[n]);\nif (manquants.length) {\n  throw new Error('Crée d\\'abord dans Gmail le libellé : ' + manquants.join(', ') + ' (même orthographe), puis relance.');\n}\nreturn { json: { id: m.id, objet: m.objet, de: m.de, categorie: m.categorie, libelles: noms, labelIds: noms.map((n) => m.ids[n]) } };"
+   }
+  },
+  {
+   "name": "Poser les libellés",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    1472,
+    384
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "addLabels",
+    "messageId": "={{ $json.id }}",
+    "labelIds": "={{ $json.labelIds }}"
+   }
+  },
+  {
+   "name": "Chaque matin à 8 h (lun-ven)",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    0,
+    992
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "weeks",
+       "weeksInterval": 1,
+       "triggerAtDay": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "triggerAtHour": 8,
+       "triggerAtMinute": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Urgents des dernières 24 h",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    224,
+    992
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "getAll",
+    "returnAll": false,
+    "limit": 30,
+    "simple": true,
+    "filters": {
+     "q": "label:urgent newer_than:1d",
+     "readStatus": "both"
+    }
+   }
+  },
+  {
+   "name": "Écrire le résumé",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    448,
+    992
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "jsCode": "// Un seul brouillon, pour toi : la liste des mails rangés en « Urgent » depuis 24 heures.\nconst mails = $input.all().map((i) => i.json).filter((m) => m.id);\nconst lignes = mails.map((m, k) => (k + 1) + '. ' + (m.Subject || '(sans objet)') + ' — ' + (m.From || '') + '\\n   ' + String(m.snippet || '').slice(0, 160));\nreturn [{ json: {\n  nombre: mails.length,\n  objet: '🔴 ' + mails.length + (mails.length > 1 ? ' mails urgents' : ' mail urgent') + ' depuis hier',\n  message: ['Les mails rangés en « Urgent » ces dernières 24 heures :', '', ...lignes, '',\n    'Ouvre le libellé Urgent dans Gmail pour y répondre.',\n    'Ce brouillon n\\'est envoyé à personne : supprime-le une fois lu.'].join('\\n')\n} }];"
+   }
+  },
+  {
+   "name": "Brouillon du résumé, pour toi",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    672,
+    992
+   ],
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.objet }}",
+    "emailType": "text",
+    "message": "={{ $json.message }}",
+    "options": {
+     "sendTo": "COLLE ICI TON ADRESSE EMAIL"
+    }
+   }
+  },
+  {
+   "name": "Mode d'emploi",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -40,
+    -300
+   ],
+   "parameters": {
+    "content": "## Trier tes mails en 4 libellés (AgenIA)\n1. Dans Gmail, crée 5 libellés : Urgent, Clients, Factures, Pub, À vérifier (mêmes noms).\n2. Branche ton compte Gmail sur les 5 nœuds Gmail (« Nouveaux mails », « Lire tes libellés », « Poser les libellés », « Urgents des dernières 24 h », « Brouillon du résumé »).\n3. Branche une clé d'IA sur « Modèle IA (Mistral) » (ou remplace-le par le modèle de ton choix).\n4. Mets ton adresse dans « To » du nœud « Brouillon du résumé, pour toi », puis active le flux.\n\nToutes les 5 minutes, chaque nouveau mail reçoit un libellé. Rien n'est déplacé, supprimé ni envoyé. MODE RODAGE : les premiers jours, tout reçoit aussi « À vérifier » ; quand le tri te semble juste, passe RODAGE à false dans « Choisir les libellés ». Chaque matin de semaine à 8 h, la liste des urgents t'attend en brouillon.",
+    "color": 4,
+    "width": 720,
+    "height": 300
+   }
+  }
+ ],
+ "connections": {
+  "Nouveaux mails": {
+   "main": [
+    [
+     {
+      "node": "Lire tes libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Lire tes libellés": {
+   "main": [
+    [
+     {
+      "node": "Préparer les mails",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer les mails": {
+   "main": [
+    [
+     {
+      "node": "Classer chaque mail",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classer chaque mail": {
+   "main": [
+    [
+     {
+      "node": "→ Urgent",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "→ Clients",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "→ Factures",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "→ Pub",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "→ À vérifier",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Modèle IA (Mistral)": {
+   "ai_languageModel": [
+    [
+     {
+      "node": "Classer chaque mail",
+      "type": "ai_languageModel",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "→ Urgent": {
+   "main": [
+    [
+     {
+      "node": "Choisir les libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "→ Clients": {
+   "main": [
+    [
+     {
+      "node": "Choisir les libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "→ Factures": {
+   "main": [
+    [
+     {
+      "node": "Choisir les libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "→ Pub": {
+   "main": [
+    [
+     {
+      "node": "Choisir les libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "→ À vérifier": {
+   "main": [
+    [
+     {
+      "node": "Choisir les libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Choisir les libellés": {
+   "main": [
+    [
+     {
+      "node": "Poser les libellés",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Chaque matin à 8 h (lun-ven)": {
+   "main": [
+    [
+     {
+      "node": "Urgents des dernières 24 h",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Urgents des dernières 24 h": {
+   "main": [
+    [
+     {
+      "node": "Écrire le résumé",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Écrire le résumé": {
+   "main": [
+    [
+     {
+      "node": "Brouillon du résumé, pour toi",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}

@@ -1,0 +1,109 @@
+{
+ "name": "AgenIA — Répondre à chaque avis Google (épisode 3)",
+ "nodes": [
+  {
+   "name": "Nouvel avis Google",
+   "type": "n8n-nodes-base.googleBusinessProfileTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ],
+   "parameters": {
+    "pollTimes": {
+     "item": [
+      {
+       "mode": "everyHour",
+       "minute": 5
+      }
+     ]
+    },
+    "event": "reviewAdded",
+    "account": {
+     "__rl": true,
+     "mode": "list",
+     "value": ""
+    },
+    "location": {
+     "__rl": true,
+     "mode": "list",
+     "value": ""
+    }
+   }
+  },
+  {
+   "name": "Préparer le brouillon",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    224,
+    0
+   ],
+   "parameters": {
+    "jsCode": "// À personnaliser : le nom de ton entreprise, ta signature et l'adresse qui reçoit les brouillons.\nconst ENTREPRISE = 'COLLE ICI LE NOM DE TON ENTREPRISE';\nconst SIGNATURE = 'COLLE ICI TA SIGNATURE (prénom, fonction)';\n\n// Google renvoie la note en toutes lettres (ONE … FIVE).\nconst NOTES = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 };\n\n// Rien n'est publié par ce flux : il prépare une réponse que tu relis, corriges et publies toi-même\n// depuis ta fiche Google. Une réponse ne promet jamais de remboursement ni de geste commercial :\n// c'est à toi de le décider.\nreturn $input.all().map((it) => {\n  const a = it.json;\n  const note = NOTES[String(a.starRating || '').toUpperCase()] || Number(a.starRating) || 0;\n  const auteur = String((a.reviewer && a.reviewer.displayName) || '').trim();\n  const prenom = auteur.split(/\\s+/)[0] || '';\n  const commentaire = String(a.comment || '').trim();\n  const bonjour = prenom ? 'Bonjour ' + prenom + ',' : 'Bonjour,';\n  let priorite, reponse;\n  if (note >= 4) {\n    priorite = 'merci';\n    reponse = [bonjour, '',\n      'Merci beaucoup pour votre avis' + (note === 5 ? ' et pour ces cinq étoiles' : '') + ' ! Toute l\\'équipe de ' + ENTREPRISE + ' sera ravie de le lire.',\n      commentaire ? 'Nous sommes heureux que notre travail vous ait plu, et nous espérons vous revoir bientôt.' : 'Au plaisir de vous revoir bientôt.',\n      '', SIGNATURE].join('\\n');\n  } else if (note === 3) {\n    priorite = 'à améliorer';\n    reponse = [bonjour, '',\n      'Merci d\\'avoir pris le temps de nous laisser votre avis.',\n      commentaire ? 'Nous retenons vos remarques : elles nous aident à faire mieux.' : 'Si quelque chose ne vous a pas convenu, dites-le-nous : cela nous aide à faire mieux.',\n      'N\\'hésitez pas à nous écrire directement pour en parler.',\n      '', SIGNATURE].join('\\n');\n  } else {\n    priorite = 'URGENT';\n    reponse = [bonjour, '',\n      'Merci pour votre retour, et désolés que votre expérience chez ' + ENTREPRISE + ' n\\'ait pas été à la hauteur.',\n      'Nous aimerions comprendre ce qui s\\'est passé : pouvez-vous nous contacter directement ? Nous prendrons le temps de vous répondre.',\n      '', SIGNATURE].join('\\n');\n  }\n  const etoiles = '★'.repeat(note) + '☆'.repeat(Math.max(0, 5 - note));\n  const deQui = auteur ? 'de ' + auteur : \"d'un client\";\n  const objet = (priorite === 'URGENT' ? '🔴 URGENT · ' : '') + 'Avis ' + note + '/5 ' + deQui + ' : réponse à relire';\n  const message = [\n    'Nouvel avis Google ' + etoiles + ' (' + note + '/5) ' + deQui + ' :',\n    '« ' + (commentaire || '(note sans commentaire)') + ' »',\n    '',\n    '— Réponse proposée (à relire et corriger avant de la publier) —',\n    '',\n    reponse,\n    '',\n    '—',\n    'Pour publier : ouvre ta fiche Google (Avis), colle la réponse sous cet avis et clique sur Répondre.',\n    a.reviewReplyUrl ? 'Lien vers l\\'avis : ' + a.reviewReplyUrl : ''\n  ].join('\\n');\n  return { json: { note, priorite, auteur, commentaire, reponse_proposee: reponse, objet, message, avis_id: a.reviewId || a.name || '' } };\n});"
+   }
+  },
+  {
+   "name": "Créer le brouillon pour toi",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    448,
+    0
+   ],
+   "parameters": {
+    "resource": "draft",
+    "operation": "create",
+    "subject": "={{ $json.objet }}",
+    "emailType": "text",
+    "message": "={{ $json.message }}",
+    "options": {
+     "sendTo": "COLLE ICI TON ADRESSE EMAIL"
+    }
+   }
+  },
+  {
+   "name": "Mode d'emploi",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    -32,
+    -120
+   ],
+   "parameters": {
+    "content": "## Répondre à chaque avis Google (AgenIA)\n1. Branche ton compte Google Business Profile sur « Nouvel avis Google », puis choisis ton compte et ton établissement. L'accès aux API Business Profile se demande à Google (examen sous 14 jours).\n2. Ouvre « Préparer le brouillon » : le nom de ton entreprise et ta signature.\n3. Branche ton Gmail sur « Créer le brouillon pour toi » et mets ton adresse dans « To ».\n4. Active le flux : il regarde les nouveaux avis toutes les heures.\n\nRien n'est publié : chaque avis t'arrive en brouillon Gmail avec une réponse proposée. Les avis de 1 ou 2 étoiles sont marqués URGENT. Tu relis, tu corriges, tu publies toi-même depuis ta fiche Google.",
+    "color": 4,
+    "width": 640,
+    "height": 260
+   }
+  }
+ ],
+ "connections": {
+  "Nouvel avis Google": {
+   "main": [
+    [
+     {
+      "node": "Préparer le brouillon",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Préparer le brouillon": {
+   "main": [
+    [
+     {
+      "node": "Créer le brouillon pour toi",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "pinData": {}
+}
