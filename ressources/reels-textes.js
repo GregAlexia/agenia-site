@@ -13,7 +13,7 @@ window.AgeniaTextes = {
   vitrine: { titrePoints: "Les 3 consignes", points: ["Modifie uniquement l'objet sélectionné : [le carton derrière le produit]. Remplace-le par : [un mur clair]. Ne change rien d'autre : produit, couleur, étiquette, lumière et cadrage restent identiques.", "Isole [le produit] et rends tout le fond transparent. Garde des contours nets. Ne change ni la couleur ni les proportions du produit. S'il manque un morceau, dis-le-moi au lieu de l'inventer.", "Prépare trois versions de cette image : 16:9 pour mon site, 1:1 pour une publication, 9:16 pour une story. Le produit reste entier, centré, à la même taille. Étends seulement le décor."],
     commencer: "Importe une photo dans Gemini et teste la première consigne. Garde toujours l'original." },
   rappel: { reel: "reel/Dg8hCjoBtuf", commencer: "Ajoute l'adresse de tes clients comme invités à tes prochains rendez-vous, importe le flux, puis crée un rendez-vous d'essai pour demain." },
-  tri: { reel: "reel/Dgwm3iwBKnH", titrePoints: "Les 5 libellés", points: ["Urgent", "Clients", "Factures", "Pub", "À vérifier"],
+  tri: { reel: "reel/DhCxAjYBh58", titrePoints: "Les 5 libellés", points: ["Urgent", "Clients", "Factures", "Pub", "À vérifier"],
     commencer: "Crée les 5 libellés dans Gmail, importe le flux et laisse-le une semaine en rodage." },
   avis: { reel: "reel/DgrdR0DNRRm", commencer: "Réponds dès aujourd'hui à la main aux avis restés sans réponse, et fais ta demande d'accès en parallèle." },
   humain: { reel: "reel/Dgs9aI4If58", titrePoints: "Les 3 outils", points: ["Impeccable repère les manies de design des sites faits par IA.", "LanguageTool relit tes textes en français.", "Lighthouse note ta page : performance, accessibilité, référencement. Il est déjà dans Chrome."],
