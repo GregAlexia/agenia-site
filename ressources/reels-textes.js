@@ -22,7 +22,7 @@ window.AgeniaTextes = {
   robots: { reel: "reel/DghDOYpB-WU", titrePoints: "Les 5 agents", points: ["Trier tes mails (n8n).", "Préparer les réponses clients en brouillon (Make).", "Faire la fiche d'un prospect avant l'appel (ChatGPT).", "Saisir les factures (Zapier).", "Relancer les devis en brouillon (n8n)."],
     commencer: "Un seul agent, celui de ta tâche la plus longue, testé une semaine sur de fausses données." },
   facture: { reel: "reel/DgdYI01iXOc", commencer: "Un seul fournisseur, une semaine de test, puis tous les autres." },
-  relance: { reel: "reel/DgcK0vfJBQh", commencer: "Mets tes devis en cours dans un tableau, puis teste le flux sur une seule ligne." },
+  relance: { reel: "p/DhDK2-jhyHj", commencer: "Mets tes devis en cours dans un tableau, puis teste le flux sur une seule ligne." },
   phrases: { reel: "reel/Dg8dmvUhyDq", titrePoints: "Les 5 phrases", points: ["Pose-moi 3 questions avant de répondre.", "Explique comme à un enfant de 10 ans.", "Critique ta réponse, puis corrige-la.", "Réponds en tableau.", "Écris comme un humain, sans jargon."],
     commencer: "La première, sur le prochain mail que tu dois écrire." },
   regle: { reel: "reel/DgS-AglqoAs", titrePoints: "Les 4 points", points: ["Il dit qu'il est une IA.", "Dès le premier échange.", "Dans la conversation.", "Il dit la vérité si on lui demande."],
