@@ -5,9 +5,9 @@
    `reel` : chemin de la publication Instagram.
    ============================================================ */
 window.AgeniaTextes = {
-  retouche: { titrePoints: "Les 3 étapes", points: ["Importe ta photo dans Gemini.", "Touche l'objet à changer.", "Décris la retouche en une phrase : le reste ne bouge pas."],
+  retouche: { reel: "reel/DhDkghwBQ6R", titrePoints: "Les 3 étapes", points: ["Importe ta photo dans Gemini.", "Touche l'objet à changer.", "Décris la retouche en une phrase : le reste ne bouge pas."],
     commencer: "Prends la photo de produit la plus vue de ton site et change un seul détail. Garde toujours l'original." },
-  astra: { titrePoints: "Les 3 questions à poser", points: ["Liste les décisions prises.", "Qui doit faire quoi ?", "Quelles dates ont été promises ?"],
+  astra: { reel: "p/DhDgeFliV4r", titrePoints: "Les 3 questions à poser", points: ["Liste les décisions prises.", "Qui doit faire quoi ?", "Quelles dates ont été promises ?"],
     commencer: "Teste sur une réunion courte et sans sujet confidentiel, puis compare la réponse avec tes notes." },
   visible: { reel: "p/Dg8dAgBihkC", points: ["Ajouter tes horaires de fêtes à ta fiche d'établissement.", "Compléter la fiche : produits, photos, description.", "Répondre aux avis.", "Suivre les conseils de Google pour ses réponses IA."], titrePoints: "Les 4 gestes",
     commencer: "Ajoute aujourd'hui tes horaires du 24, du 25 et du 31 décembre, puis refais dans un mois le test « où acheter <ton produit> à <ta ville> »." },
