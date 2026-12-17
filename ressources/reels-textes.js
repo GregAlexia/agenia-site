@@ -5,6 +5,8 @@
    `reel` : chemin de la publication Instagram.
    ============================================================ */
 window.AgeniaTextes = {
+  "minis": { titrePoints: "Ce qu'il faut savoir", points: ["Les Dots travaillent dans ChatGPT ; les minis dans Gmail, Docs, Sheets, Drive et Chat.", "Les Dots sont cités pour les offres ChatGPT Plus, Pro et Business ; les minis pour Google Workspace Business Standard et Business Plus.", "Les Dots sont ouverts en Europe depuis le 2 décembre 2026. Les minis arrivent par vagues, en aperçu.", "Les deux demandent ton accord avant d'envoyer un mail.", "Notre avis : pars de l'outil que ton équipe ouvre le matin."],
+    commencer: "Si ton équipe vit dans ChatGPT, essaie un Dot sur une tâche sans risque. Si elle vit dans Gmail et Drive, surveille l'arrivée des minis." },
   retouche: { reel: "reel/DhDkghwBQ6R", titrePoints: "Les 3 étapes", points: ["Importe ta photo dans Gemini.", "Touche l'objet à changer.", "Décris la retouche en une phrase : le reste ne bouge pas."],
     commencer: "Prends la photo de produit la plus vue de ton site et change un seul détail. Garde toujours l'original." },
   astra: { reel: "p/DhDgeFliV4r", titrePoints: "Les 3 questions à poser", points: ["Liste les décisions prises.", "Qui doit faire quoi ?", "Quelles dates ont été promises ?"],

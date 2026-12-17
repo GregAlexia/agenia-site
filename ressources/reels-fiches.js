@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "minis", titre: "Dots ou minis : quel agent IA choisir ?",
+      resume: "Les agents de ChatGPT et de Google comparés : où ils travaillent, quelles offres, et lequel essayer d'abord.",
+      limite: "Un agent peut se tromper : relis chaque brouillon et garde la validation avant envoi. Pour les minis, Google n'annonce ni pays ni date.",
+      liens: [["Les Dots dans ChatGPT (OpenAI, en anglais)", "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"], ["Les minis dans Workspace (Google, en anglais)", "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"], ["L'aide de Google sur ces agents (en anglais)", "https://support.google.com/workspace-studio/answer/18991145?hl=en"]] },
     { code: "retouche", titre: "Retouche ta photo produit en 3 étapes avec Gemini",
       resume: "Importer la photo, toucher l'objet à changer, décrire la retouche : la consigne à copier.",
       limite: "L'image garde un filigrane invisible (SynthID) et le nombre de retouches dépend de ton abonnement. Change le décor, jamais le produit vendu.",
