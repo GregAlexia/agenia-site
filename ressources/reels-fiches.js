@@ -14,6 +14,16 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "retouche", titre: "Retouche ta photo produit en 3 étapes avec Gemini",
+      resume: "Importer la photo, toucher l'objet à changer, décrire la retouche : la consigne à copier.",
+      limite: "L'image garde un filigrane invisible (SynthID) et le nombre de retouches dépend de ton abonnement. Change le décor, jamais le produit vendu.",
+      prompt: "Modifie uniquement l'objet sélectionné : [la serviette froissée]. Remplace-le par : [une serviette blanche bien pliée].\nNe change rien d'autre : produit, couleur, étiquette, lumière et cadrage restent identiques.\nSi tu n'es pas sûr de l'objet, demande-moi avant de modifier.",
+      liens: [["Gemini, les images", "https://gemini.google.com/images"], ["L'annonce de Google (8 décembre 2026)", "https://blog.google/intl/fr-ca/produits/explorez-obtenez-des-reponses/nano-banana-3-gemini-app/"], ["Le résumé du Blog du Modérateur", "https://www.blogdumoderateur.com/nano-banana-3-nouveau-modele-generation-images-google/"]] },
+    { code: "astra", titre: "ChatGPT écoute tes réunions",
+      resume: "Dépose l'enregistrement d'une réunion et demande les décisions, qui fait quoi et les dates.",
+      limite: "OpenAI cite les offres Plus, Pro, Business, Edu et Enterprise, pas l'offre gratuite. Préviens les participants avant d'enregistrer, et relis chaque nom et chaque date.",
+      prompt: "Voici l'enregistrement d'une réunion. Réponds en quatre parties courtes :\n1. Les décisions prises.\n2. Qui doit faire quoi.\n3. Les dates promises.\n4. Les points restés sans réponse.\nN'invente rien : si un nom, une date ou un chiffre n'est pas clair, écris [À VÉRIFIER].",
+      liens: [["L'annonce d'OpenAI (en anglais)", "https://openai.com/index/introducing-gpt-6-3-astra/"], ["ChatGPT", "https://chatgpt.com"]] },
     { code: "visible", titre: "Ta boutique citée par l'IA : 4 gestes avant Noël",
       resume: "Horaires de fêtes, fiche d'établissement, avis et conseils de Google pour les réponses IA.",
       limite: "Rien ne garantit d'être cité. Pas d'avis contre un cadeau : c'est contraire aux règles de Google.",

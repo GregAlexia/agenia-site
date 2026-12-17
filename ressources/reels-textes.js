@@ -5,6 +5,10 @@
    `reel` : chemin de la publication Instagram.
    ============================================================ */
 window.AgeniaTextes = {
+  retouche: { titrePoints: "Les 3 étapes", points: ["Importe ta photo dans Gemini.", "Touche l'objet à changer.", "Décris la retouche en une phrase : le reste ne bouge pas."],
+    commencer: "Prends la photo de produit la plus vue de ton site et change un seul détail. Garde toujours l'original." },
+  astra: { titrePoints: "Les 3 questions à poser", points: ["Liste les décisions prises.", "Qui doit faire quoi ?", "Quelles dates ont été promises ?"],
+    commencer: "Teste sur une réunion courte et sans sujet confidentiel, puis compare la réponse avec tes notes." },
   visible: { reel: "p/Dg8dAgBihkC", points: ["Ajouter tes horaires de fêtes à ta fiche d'établissement.", "Compléter la fiche : produits, photos, description.", "Répondre aux avis.", "Suivre les conseils de Google pour ses réponses IA."], titrePoints: "Les 4 gestes",
     commencer: "Ajoute aujourd'hui tes horaires du 24, du 25 et du 31 décembre, puis refais dans un mois le test « où acheter <ton produit> à <ta ville> »." },
   argument: { reel: "p/Dgvhl3dDAOy", titrePoints: "Les 5 phrases", points: ["Le problème de ton client, avec ses mots.", "Ce que ce problème lui coûte.", "Ta solution, simplement.", "La preuve.", "L'étape suivante, facile à accepter."] },
@@ -35,8 +39,8 @@ window.AgeniaTextes = {
 
 /* Parcours de la rubrique Formations : des codes de fiches, dans l'ordre de lecture. */
 window.AgeniaParcours = [
-  { id: "debuter", titre: "Bien utiliser l'IA", resume: "Poser les bonnes consignes, puis choisir tes outils.", lecons: ["phrases", "argument", "local", "outil"] },
+  { id: "debuter", titre: "Bien utiliser l'IA", resume: "Poser les bonnes consignes, puis choisir tes outils.", lecons: ["phrases", "argument", "astra", "local", "outil"] },
   { id: "administratif", titre: "Automatiser ton administratif", resume: "Mails, factures, rendez-vous et devis, une tâche après l'autre.", lecons: ["premier", "tri", "facture", "rappel", "relance"] },
   { id: "clients", titre: "Trouver et garder tes clients", resume: "Ne plus perdre de prospect, répondre aux avis, être trouvé.", lecons: ["leads", "relance", "avis", "visible", "youtube"] },
-  { id: "image", titre: "Soigner ton image en ligne", resume: "Photos, vidéos, site et chatbot.", lecons: ["vitrine", "video", "humain", "regle"] }
+  { id: "image", titre: "Soigner ton image en ligne", resume: "Photos, vidéos, site et chatbot.", lecons: ["vitrine", "retouche", "video", "humain", "regle"] }
 ];
