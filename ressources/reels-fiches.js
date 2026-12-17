@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "etiquette", titre: "Vidéo faite avec l'IA : quand l'étiqueter sur Instagram",
+      resume: "Ce que l'aide officielle d'Instagram demande d'étiqueter comme fait avec l'IA, ce qui n'est pas concerné, et où activer l'étiquette.",
+      limite: "Instagram prévient que des sanctions sont possibles si un contenu n'est pas étiqueté comme demandé. Ses règles évoluent : relis son aide officielle avant de publier.",
+      liens: [["L'aide d'Instagram sur l'étiquette IA (en anglais)", "https://help.instagram.com/761121959519495"]] },
     { code: "mistral", titre: "Le Chat de Mistral est devenu Vibe : les réglages à faire",
       resume: "Les réglages de confidentialité à faire le premier jour, et 4 prompts à copier pour tes appels d'offres, réclamations et réunions.",
       limite: "Un résumé peut oublier une clause : relis chaque montant et chaque date. Pas de données de clients sans base légale (RGPD). Mistral ne précise pas, sur la page consultée, où les données de Vibe sont hébergées.",
