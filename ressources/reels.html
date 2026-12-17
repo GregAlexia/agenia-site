@@ -65,6 +65,7 @@
             <div class="res-gate__card">
               <h2>Recevoir les fichiers</h2>
               <p>Ton prénom et ton e-mail, une seule fois : toutes les ressources s'ouvrent ensuite sur cet appareil.</p>
+              <ul id="apercu" class="bib-apercu" aria-label="Fichiers de cette ressource"></ul>
               <form id="formRessource" novalidate>
                 <input type="hidden" name="access_key" value="659aaa00-f8c4-45f0-a1b7-7f5e5937b082" />
                 <input type="hidden" name="subject" value="Nouveau contact — ressources des vidéos" />
@@ -108,6 +109,15 @@
           <p>Audit offert de 30 minutes : on choisit ensemble la première tâche à automatiser.</p>
           <p class="card__cta"><a class="btn btn--primary btn--lg" id="audit" href="https://agenia.pro/audit" target="_blank" rel="noopener">Réserver l'audit offert</a></p>
         </div>
+
+        <h2>Les ressources des autres vidéos</h2>
+        <div id="autres" class="bib-liste"></div>
+
+        <h2>Formations en ligne</h2>
+        <div id="autresParcours"></div>
+
+        <h2>Rubriques réservées</h2>
+        <div id="reservees" class="bib-liste"></div>
       </article>
 
       <p class="bib-pied"><a href="../mentions-legales.html">Mentions légales et confidentialité</a></p>

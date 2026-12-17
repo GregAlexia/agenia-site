@@ -52,6 +52,10 @@
     { nom: "Gagner €" }
   ];
   var dialogue = parId("bientot");
+  var annoncer = function (nom) {
+    parId("bientotTitre").textContent = nom;
+    if (dialogue.showModal) dialogue.showModal();
+  };
   rubriques.forEach(function (r) {
     var n = el(r.href ? "a" : "button", "bib-rubrique" + (r.actif ? " est-active" : "") + (r.href ? "" : " est-fermee"));
     n.appendChild(el("span", "bib-long", r.nom));
@@ -60,10 +64,7 @@
     else {
       n.type = "button";
       n.appendChild(el("span", "bib-verrou", "🔒"));
-      n.addEventListener("click", function () {
-        parId("bientotTitre").textContent = r.nom;
-        if (dialogue.showModal) dialogue.showModal();
-      });
+      n.addEventListener("click", function () { annoncer(r.nom); });
     }
     parId("rubriques").appendChild(n);
   });
@@ -98,15 +99,16 @@
   var parcours = window.AgeniaParcours || [];
   var parCode = function (code) { return fiches.filter(function (f) { return f.code === code; })[0]; };
   var choisi = parcours.filter(function (p) { return p.id === parametres.get("p"); })[0];
-  parcours.forEach(function (p) {
+  var creerParcours = function (p) {
     var bloc = el("a", "bib-formation bib-parcours " + p.id);
     bloc.href = "reels.html?v=formations&p=" + p.id;
     bloc.appendChild(el("p", "bib-etiquette", p.lecons.length + " leçons · gratuit"));
     bloc.appendChild(el("h2", null, p.titre));
     bloc.appendChild(el("p", null, p.resume));
     bloc.appendChild(el("p", "bib-commencer", "▶ Commencer"));
-    parId("parcours").appendChild(bloc);
-  });
+    return bloc;
+  };
+  parcours.forEach(function (p) { parId("parcours").appendChild(creerParcours(p)); });
   if (choisi) {
     parId("catalogue").hidden = true;
     parId("detail").hidden = false;
@@ -148,6 +150,25 @@
   parId("audit").href = "https://n8n.srv843744.hstgr.cloud/webhook/audit-agenia?src=" + fiche.code + "-ressources";
   document.querySelector('input[name="ressource"]').value = "Reel " + fiche.code.toUpperCase();
   // Sans fichier à remettre, pas de formulaire : on ne demande rien contre rien.
-  if (fiche.fichiers) parId("fichiers").appendChild(listeLiens(fiche.fichiers, true));
-  else zone.hidden = true;
+  if (fiche.fichiers) {
+    parId("fichiers").appendChild(listeLiens(fiche.fichiers, true));
+    // Les noms se lisent avant le formulaire : on sait ce qu'on demande.
+    fiche.fichiers.forEach(function (f) { parId("apercu").appendChild(el("li", null, f[0])); });
+  } else zone.hidden = true;
+
+  /* ---- La suite : le lien du message privé mène ici, tout doit s'y trouver. ---- */
+  fiches.filter(function (f) { return f !== fiche; }).forEach(function (f) { parId("autres").appendChild(creerCarte(f)); });
+  parcours.forEach(function (p) { parId("autresParcours").appendChild(creerParcours(p)); });
+  // Les rubriques réservées n'ont encore ni contenu ni prix : elles s'annoncent, sans plus.
+  rubriques.filter(function (r) { return !r.href; }).forEach(function (r) {
+    var b = el("button", "bib-carte bib-reservee");
+    b.type = "button";
+    b.appendChild(el("span", "bib-icone", "🔒"));
+    var bloc = el("span", "bib-carte__texte");
+    bloc.appendChild(el("strong", null, r.nom));
+    bloc.appendChild(el("span", "bib-genre", "Accès réservé · ouvre bientôt"));
+    b.appendChild(bloc);
+    b.addEventListener("click", function () { annoncer(r.nom); });
+    parId("reservees").appendChild(b);
+  });
 })();

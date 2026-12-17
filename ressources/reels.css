@@ -50,6 +50,8 @@ html[data-mode="sombre"] .bib .btn--primary:hover { background: #d3ccbc; }
   .bib-main { padding: 24px 16px 60px; }
   .bib-tete { padding: 10px 16px; }
 }
+.bib-apercu { margin: 0 0 18px; padding-left: 20px; color: var(--text-muted); text-align: left; }
+.bib-reservee { width: 100%; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .bib-parcours { display: block; color: #fff; background: #3b3128; }
 .bib-parcours:hover { filter: brightness(1.15); }
 .bib-parcours.debuter { background: #6b2f1b; }
