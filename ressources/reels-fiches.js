@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "dots", titre: "5 tâches à confier à ChatGPT pendant ta nuit",
+      resume: "Un Dot est un agent de ChatGPT qui continue de travailler sans toi. Cinq consignes à copier et la marche à suivre pour créer le tien.",
+      limite: "Un Dot peut se tromper : relis tout ce qui a des conséquences et garde ton accord avant chaque envoi. OpenAI ne cite pas l'offre gratuite. Nos consignes sont des modèles à adapter.",
+      prompt: "1. Trouver un client\nChaque nuit, cherche 3 entreprises de [ma ville] qui pourraient acheter [mon offre]. Dis-moi pourquoi, avec le lien de la source. Ne contacte personne.\n\n2. Ne rien oublier\nRepère dans mes mails ce que j'ai promis de faire et ceux qui attendent ma réponse. Prépare les relances en brouillon. Demande-moi avant chaque envoi.\n\n3. Payer moins\nSurveille mes abonnements et mes factures régulières. Préviens-moi à chaque hausse, avec l'ancien et le nouveau prix. Ne résilie rien sans mon accord.\n\n4. Guetter un prix\nJe cherche [produit], budget maximum [montant]. Surveille les sites de vente et préviens-moi si une offre correspond. N'achète rien.\n\n5. Le brief du matin\nChaque matin de semaine, lis mon agenda et mes messages. Donne-moi les 3 choses à faire aujourd'hui, en 10 lignes maximum.",
+      liens: [["Créer ton Dot (ChatGPT)", "https://chatgpt.com/dots"], ["Les Dots ouverts à plus d'offres (OpenAI, en anglais)", "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"], ["Présentation des Dots (OpenAI, en anglais)", "https://openai.com/index/introducing-dots/"]] },
     { code: "pilote", titre: "Piloter son ordinateur à la voix : 3 agents gratuits vus sur GitHub",
       resume: "Trois projets open source qui écoutent ta demande, regardent ton écran et cliquent à ta place. Relevé GitHub du 19 décembre 2026.",
       limite: "Avec un modèle en ligne, ton écran et ta voix lui sont envoyés pendant que l'agent travaille. Pour ne rien envoyer, choisis un modèle local. Ces projets sont très jeunes : essaie-les d'abord sur une tâche sans risque.",
