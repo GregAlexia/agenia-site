@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "pilote", titre: "Piloter son ordinateur à la voix : 3 agents gratuits vus sur GitHub",
+      resume: "Trois projets open source qui écoutent ta demande, regardent ton écran et cliquent à ta place. Relevé GitHub du 19 décembre 2026.",
+      limite: "Avec un modèle en ligne, ton écran et ta voix lui sont envoyés pendant que l'agent travaille. Pour ne rien envoyer, choisis un modèle local. Ces projets sont très jeunes : essaie-les d'abord sur une tâche sans risque.",
+      liens: [["Freefall sur GitHub (en anglais)", "https://github.com/walidboulanouar/freefall"], ["Opensky sur GitHub (en anglais)", "https://github.com/saadkamal/opensky"], ["Localdive sur GitHub (en anglais)", "https://github.com/EschatiaLabs/localdive"]] },
     { code: "solutions", titre: "7 domaines où l'IA aide une PME",
       resume: "Les solutions IA développées par AgenIA, domaine par domaine, avec le lien de chaque démo.",
       limite: "L'IA ne vaut que tes données : si elles sont éparpillées ou pas à jour, on commence par les ranger.",
