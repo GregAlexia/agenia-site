@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "audit", titre: "30 min d'audit, une automatisation offerte",
+      resume: "Un audit gratuit de tes process, et une première automatisation simple mise en place gratuitement.",
+      limite: "L'automatisation offerte est une tâche simple, choisie ensemble pendant l'audit. Les automatisations plus complexes font l'objet d'un devis.",
+      liens: [["Réserver l'audit de 30 minutes", "https://zcal.co/agenia/Rdv30min"], ["Les services d'AgenIA", "https://www.agenia.pro/services.html"]] },
     { code: "dots", titre: "5 tâches à confier à ChatGPT pendant ta nuit",
       resume: "Un Dot est un agent de ChatGPT qui continue de travailler sans toi. Cinq consignes à copier et la marche à suivre pour créer le tien.",
       limite: "Un Dot peut se tromper : relis tout ce qui a des conséquences et garde ton accord avant chaque envoi. OpenAI ne cite pas l'offre gratuite. Nos consignes sont des modèles à adapter.",
