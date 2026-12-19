@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "distance", titre: "TailRemote : ouvre ton PC depuis ton téléphone",
+      resume: "Un outil gratuit et open source pour voir et contrôler ton ordinateur à distance, dans le navigateur de ton téléphone.",
+      limite: "Projet très récent : le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité. Il faut un réseau privé (Tailscale, VPN ou réseau local). Commence par un ordinateur sans données sensibles.",
+      liens: [["TailRemote sur GitHub (code et téléchargement)", "https://github.com/LewisOrton/tailremote"], ["Le mode d'emploi en français", "https://github.com/LewisOrton/tailremote/blob/HEAD/docs/i18n/README.fr.md"], ["La console Tailscale (certificats HTTPS)", "https://login.tailscale.com/admin/dns"]] },
     { code: "audit", titre: "30 min d'audit, une automatisation offerte",
       resume: "Un audit gratuit de tes process, et une première automatisation simple mise en place gratuitement.",
       limite: "L'automatisation offerte est une tâche simple, choisie ensemble pendant l'audit. Les automatisations plus complexes font l'objet d'un devis.",
