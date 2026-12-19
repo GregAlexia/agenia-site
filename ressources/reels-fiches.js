@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "solutions", titre: "7 domaines où l'IA aide une PME",
+      resume: "Les solutions IA développées par AgenIA, domaine par domaine, avec le lien de chaque démo.",
+      limite: "L'IA ne vaut que tes données : si elles sont éparpillées ou pas à jour, on commence par les ranger.",
+      liens: [["Prospeo, la prospection", "https://prospeo.agenia.pro"], ["Sales Hub, la démo vidéo", "https://sales-hub.agenia.pro/demo"], ["Keo, l'immobilier", "https://keo.agenia.pro"], ["Margeo, la restauration", "https://margeo.agenia.pro"], ["Payo, la démo de la paie", "https://payo.agenia.pro/demo/"], ["Planeo, la construction", "https://planeo.agenia.pro"]] },
     { code: "etiquette", titre: "Vidéo faite avec l'IA : quand l'étiqueter sur Instagram",
       resume: "Ce que l'aide officielle d'Instagram demande d'étiqueter comme fait avec l'IA, ce qui n'est pas concerné, et où activer l'étiquette.",
       limite: "Instagram prévient que des sanctions sont possibles si un contenu n'est pas étiqueté comme demandé. Ses règles évoluent : relis son aide officielle avant de publier.",
