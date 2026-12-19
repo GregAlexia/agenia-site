@@ -74,10 +74,12 @@
       { "@type": "City", "name": "Saint-Julien-en-Genevois" },
       { "@type": "City", "name": "Rumilly" },
       { "@type": "City", "name": "Thonon-les-Bains" },
+      { "@type": "City", "name": "Genève" },
+      { "@type": "Country", "name": "Switzerland" },
       { "@type": "Country", "name": "France" }
     ],
     "knowsLanguage": "fr",
-    "parentOrganization": { "@type": "Organization", "name": "AgenIA", "url": "https://www.agenia.pro/" }
+    "parentOrganization": { "@type": "Organization", "@id": "https://www.agenia.pro/#organization", "name": "AgenIA", "url": "https://www.agenia.pro/" }
   }
   </script>
 
@@ -88,6 +90,46 @@
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.agenia.pro/" },
       { "@type": "ListItem", "position": 2, "name": "Agence IA en Haute-Savoie", "item": "https://www.agenia.pro/agence-ia-haute-savoie.html" }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Faut-il déjà avoir une « stratégie IA » ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, et c'est même souvent l'inverse : les projets qui aboutissent partent d'une tâche précise qui agace tout le monde, pas d'une ambition générale."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Travaillez-vous avec les très petites structures ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Oui. Un restaurant de quinze couverts, une agence immobilière de trois personnes : l'approche par itérations courtes existe justement pour que le premier pas reste petit."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Où sont hébergées nos données ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dans l'Union européenne, et cloisonnées par client : une requête qui ne porte pas le contexte de votre organisation ne renvoie aucune ligne plutôt que toutes. Le détail figure dans la politique de confidentialité."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Intervenez-vous pour des entreprises genevoises ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le déplacement, oui — Saint-Julien et Annemasse sont à vingt minutes de Genève. Pour le reste, une entreprise suisse relève d'un autre cadre juridique et fiscal ; nous en parlons avant de nous engager."
+        }
+      }
     ]
   }
   </script>
@@ -190,7 +232,7 @@
         limitrophes&nbsp;: <strong>Annecy</strong> et son agglomération,
         <strong>Rumilly</strong>, <strong>Seyssel</strong>,
         <strong>Frangy</strong>, <strong>Saint-Julien-en-Genevois</strong>,
-        <strong>Annemasse</strong> et le Genevois français,
+        <strong>Annemasse</strong> et le Genevois français, les entreprises de <strong>Genève</strong>,
         <strong>Thonon-les-Bains</strong>, <strong>Évian</strong>, la vallée de
         l'Arve jusqu'à <strong>Cluses</strong> et <strong>Sallanches</strong>,
         ainsi que <strong>Bellegarde&nbsp;/ Valserhône</strong>,
@@ -262,7 +304,7 @@
       </p>
       <h3>Intervenez-vous pour des entreprises genevoises&nbsp;?</h3>
       <p>
-        Le déplacement, oui — Saint-Julien et Annemasse sont à vingt minutes.
+        Le déplacement, oui — Saint-Julien et Annemasse sont à vingt minutes de Genève.
         Pour le reste, une entreprise suisse relève d'un autre cadre juridique
         et fiscal&nbsp;; nous en parlons avant de nous engager.
       </p>

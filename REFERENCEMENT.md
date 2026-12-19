@@ -66,15 +66,16 @@ verra. Si c'est un formulaire, la page ne ramènera personne.
 | `hreflang` fr / en / x-default | 26 pages publiques | Chaque page pointe sa traduction ; `x-default` = le français |
 | Open Graph + Twitter Card | 26 pages publiques | Rendu correct sur LinkedIn, WhatsApp, Slack |
 | `assets/og-image.jpg` | `assets/` | Image de partage 1200×630, gabarit dans `outils/og-image.html` |
-| JSON-LD `Organization` | `index.html` | Identité, marques, RCS, et **`sameAs`** vers les trois comptes sociaux |
+| JSON-LD `Organization` | `index.html`, `en/index.html` | Identité, marques (chacune avec l'`url` de son sous-domaine), RCS, **`sameAs`** vers les trois comptes sociaux. **`@id` = `https://www.agenia.pro/#organization`** : toute autre mention de l'organisation (auteur, éditeur, `parentOrganization`) renvoie à ce même `@id`, sinon Google et les assistants IA voient plusieurs « AgenIA » et la confondent avec ses homonymes (19/12/2026) |
 | JSON-LD `WebSite` | `index.html` | — |
-| JSON-LD `FAQPage` | `index.html` | Les 5 questions de la section FAQ |
+| JSON-LD `FAQPage` | 18 pages : accueil, services, page locale, WhatsApp, Prospeo, Keo, Planeo, calculateurs (FR et EN), deux articles du blog | **Mot pour mot** la FAQ affichée. Ajoutées le 19/12/2026 pour les assistants IA et Bing : Google n'affiche plus l'extrait FAQ aux sites commerciaux depuis 2023 |
 | JSON-LD `VideoObject` | `index.html` | La vidéo d'accueil, avec la **transcription exacte** de la voix off (14/11/2026). À mettre à jour avec le fichier : durée, date, texte |
 | JSON-LD `SoftwareApplication` | 4 pages produit | Le logiciel décrit comme une entité : catégorie, fonctions, public |
 | JSON-LD `Article` | 3 guides | Titre, dates, auteur = l'organisation |
-| JSON-LD `ProfessionalService` | `agence-ia-haute-savoie.html` | Adresse, coordonnées, zone desservie |
+| JSON-LD `ProfessionalService` | `agence-ia-haute-savoie.html`, `services.html` et leurs jumelles | Adresse, coordonnées, zone desservie (Genève et la Suisse comprises depuis le 19/12/2026 : le site dit s'y déplacer) |
 | JSON-LD `BreadcrumbList` | toutes sauf l'accueil | Fil d'Ariane |
 | JSON-LD `ItemList` | `blog/index.html` | Liste des articles |
+| `llms.txt` | racine | Résumé du site pour les assistants IA : définition d'AgenIA, les six logiciels, les 30 pages avec titre et description. **Généré** par `python3 outils/faire-llms.py` — le relancer quand une page entre au sitemap ou qu'un titre change. Effet incertain (aucun grand assistant ne s'est engagé à le lire), coût nul |
 
 ### Les balises de vérification de propriété
 
@@ -377,6 +378,11 @@ une part non négligeable du trafic français.
   contenu change réellement.
 - **Ne jamais inventer d'avis, de note ou de prix** dans les données
   structurées, même « en attendant ».
+- Une FAQ affichée porte son `FAQPage`, au mot près ; une question ajoutée ou
+  réécrite à l'écran se reporte dans le JSON-LD le même jour.
+- La phrase « AgenIA est un éditeur de logiciels IA… » de l'accueil et de
+  `services.html` est celle que les assistants citent : la garder factuelle,
+  sans superlatif ni nom de personne.
 - Un contenu qui redevient invisible — un formulaire remonté devant un article,
   un `noindex` réintroduit — annule des mois de travail sans qu'aucun test ne
   rougisse. `documentation/audit.html` affiche, pour chaque page explorée, si

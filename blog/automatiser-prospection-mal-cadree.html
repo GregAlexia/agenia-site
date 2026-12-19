@@ -57,12 +57,76 @@
     "image": "https://www.agenia.pro/assets/og-image.jpg",
     "datePublished": "2026-09-28",
     "dateModified": "2026-09-28",
-    "author": { "@type": "Organization", "name": "AgenIA", "url": "https://www.agenia.pro/" },
+    "author": { "@type": "Organization", "@id": "https://www.agenia.pro/#organization", "name": "AgenIA", "url": "https://www.agenia.pro/" },
     "publisher": {
-      "@type": "Organization", "name": "AgenIA", "url": "https://www.agenia.pro/",
+      "@type": "Organization", "@id": "https://www.agenia.pro/#organization", "name": "AgenIA", "url": "https://www.agenia.pro/",
       "logo": { "@type": "ImageObject", "url": "https://www.agenia.pro/assets/logo_agenia-hd.png" }
     },
     "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Qu'est-ce qu'un lead « mal cadré » en prospection automatisée ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Un lead mal cadré est un contact qui entre dans une séquence d'emails sans qu'aucun critère n'ait vérifié qu'il correspond au client visé — secteur, taille, poste, signal d'intérêt réel. L'automatisation ne le rend pas plus qualifié : elle le fait seulement avancer plus vite dans un tunnel qui ne le concerne pas, au prix d'une adresse email grillée pour rien. Le symptôme se reconnaît facilement après coup : un taux de réponse qui ne bouge pas quand on augmente le volume envoyé, alors qu'il devrait grimper si les contacts étaient les bons. Envoyer davantage à une cible mal définie ne fait qu'agrandir la même erreur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quels signaux distinguent un lead réellement intéressé d'une réponse polie ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une réponse ne vaut pas une autre. « Merci, on regarde et on revient vers vous » et une question précise sur le prix ou le délai n'indiquent pas le même niveau d'intérêt, et pourtant beaucoup de séquences automatisées les comptent de la même façon dans leurs statistiques. Un cadrage qui tient distingue au minimum trois signaux : une question concrète sur l'offre, une demande de rendez-vous spontanée, et un simple accusé de réception poli — seuls les deux premiers méritent une relance rapide et personnalisée ; le troisième peut rester dans une séquence automatique standard, sans mobiliser de temps humain avant qu'un signal plus net apparaisse."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Pourquoi la vitesse de réponse compte plus que le volume envoyé ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Un lead scoré et routé vers le bon interlocuteur en quelques minutes convertit nettement mieux qu'un lead traité plusieurs heures plus tard — c'est l'un des constats les plus repris sur le sujet de la gestion des leads entrants. Envoyer plus de messages ne compense pas un mauvais timing ; un dispositif d'automatisation qui note un lead sans le router vers quelqu'un capable d'y répondre vite perd une bonne partie du bénéfice du scoring lui-même — la note existe, mais personne n'agit dessus au bon moment."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles limites d'envoi respecter pour ne pas finir dans les spams ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Les repères qui reviennent le plus souvent en 2026 : un taux de plaintes pour spam qui reste sous 0,1 % à 0,3 % selon les fournisseurs de messagerie, un volume prudent de l'ordre de 20 à 50 emails par boîte et par jour pour une séquence non préalablement chauffée, et une séquence limitée à quatre ou cinq relances au total — au-delà, le taux de plaintes remonte nettement. L'authentification technique du domaine (SPF, DKIM, DMARC) n'est plus une option : sans elle, même un message pertinent finit filtré."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Le scoring et le routage sont-ils la même chose ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non. Le scoring attribue une note à un lead ; le routage décide à quel commercial ou à quelle séquence il va ensuite. Un dispositif d'automatisation qui ne couvre que le premier des deux peut noter parfaitement un lead chaud et le laisser ensuite dormir dans une file d'attente — ce qui annule le gain que le scoring venait de produire. Dans une petite structure, le « routage » tient parfois en une seule règle simple : le lead le mieux noté remonte en tête de la liste que consulte la personne qui prospecte, sans notion de service ni d'équipe. L'essentiel n'est pas la sophistication du dispositif, c'est qu'une note attribuée débouche sur une action dans la journée, pas sur un chiffre qui dort dans un tableau."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment router un lead sans alourdir la personne qui le reçoit ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Le risque inverse existe aussi : un routage trop fin, avec des règles multiples et des exceptions, finit par demander plus de temps d'administration que la prospection elle-même. Dans une PME, la règle qui fonctionne le mieux tient en une phrase testable en dix secondes : « ce lead ressemble-t-il au client type que j'ai décrit avant de commencer ? » Si la réponse demande réflexion, le critère de départ était probablement trop flou plutôt que le routage trop simple — c'est le cadrage qu'il faut revoir, pas la mécanique de routage qu'il faut complexifier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il acheter des listes de contacts pour démarrer plus vite ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une liste achetée contient presque toujours des adresses invalides, des pièges à spam et des personnes qui n'ont jamais consenti à être contactées — au-delà du dommage direct sur la délivrabilité, elle expose aussi juridiquement, notamment au regard du RGPD pour tout contact situé en Europe. Elle donne l'impression de gagner du temps au démarrage ; elle en fait perdre davantage ensuite, quand le domaine d'envoi doit être reconstruit après avoir été signalé. Une liste plus courte, construite à partir de critères réels, reste systématiquement plus rentable qu'une liste large et non vérifiée."
+        }
+      }
+    ]
   }
   </script>
 </head>

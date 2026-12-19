@@ -72,7 +72,39 @@
       "@type": "Audience",
       "audienceType": "House builders, project managers, architects and private clients having a house built"
     },
-    "publisher": { "@type": "Organization", "name": "AgenIA", "url": "https://www.agenia.pro/" }
+    "publisher": { "@type": "Organization", "@id": "https://www.agenia.pro/#organization", "name": "AgenIA", "url": "https://www.agenia.pro/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do we have to supply a 3D file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The planning drawings are enough: floor plans, sections, elevations and the site plan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does it run on an ordinary computer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, in the browser, with nothing to install. Allow a few seconds to load: it is a full 3D scene, not an image."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this an energy assessment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, and it should not be made to say so. Planeo shows geometry and sunlight; the regulatory calculation remains the work of an engineering consultancy."
+        }
+      }
+    ]
   }
   </script>
 </head>

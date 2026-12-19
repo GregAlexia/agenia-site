@@ -1,0 +1,52 @@
+# AgenIA
+
+> AgenIA est un éditeur de logiciels IA et une agence d'automatisation pour les PME et ETI, établi à Desingy (Haute-Savoie), entre Annecy et Genève : six logiciels métier (Margeo, Prospeo, Keo, Planeo, Payo, Sales Hub), du développement sur mesure, et un audit gratuit de 30 minutes pour commencer.
+> AgenIA is a French publisher of AI software and an automation agency for small and mid-sized companies, based in Desingy (Haute-Savoie), between Annecy and Geneva: six business applications, bespoke development, and a free 30-minute audit to get started.
+
+- Audit gratuit de 30 minutes / free 30-minute audit : https://zcal.co/agenia/Rdv30min
+- Contact : contact@agenia.pro
+
+## Logiciels / Software
+
+- Margeo — marges et coût de revient en restauration : https://margeo.agenia.pro
+- Prospeo — prospection commerciale B2B : https://prospeo.agenia.pro
+- Keo — gestion d'agence immobilière : https://keo.agenia.pro
+- Planeo — projet de construction en 3D sur son terrain : https://planeo.agenia.pro
+- Payo — paie des prestataires depuis Google Sheets : https://payo.agenia.pro
+- Sales Hub — agents IA de vente B2B : https://sales-hub.agenia.pro
+
+## Pages en français
+
+- [AgenIA — Logiciels IA : marges, prospection, immobilier](https://www.agenia.pro/) : AgenIA édite six logiciels IA : Margeo, Prospeo, Keo, Planeo, Payo et Sales Hub — marges, prospection, immobilier, plans 3D, paie, ventes B2B.
+- [Logiciel de prospection commerciale par IA — Prospeo](https://www.agenia.pro/demo-prospeo.html) : Prospeo cible vos prospects à partir du portrait de votre client idéal, constitue les fiches entreprises et suit chaque dossier jusqu'au rendez-vous.
+- [Logiciel d'automatisation pour agence immobilière — Keo](https://www.agenia.pro/demo-keo.html) : Keo qualifie les demandes entrantes, crée la fiche CRM sans ressaisie, répond immédiatement, confirme les visites et édite les quittances de loyer en PDF.
+- [Visualiser un plan de permis de construire en 3D — Planeo](https://www.agenia.pro/demo-planeo.html) : Planeo transforme les plans de votre permis de construire en maison 3D visitable, avec le soleil et le vent réels de la parcelle. Démo dans le navigateur.
+- [Services IA et automatisation pour PME — AgenIA](https://www.agenia.pro/services.html) : Factures, relances, demandes, saisie, reporting : AgenIA automatise vos tâches répétitives par l'IA. Audit gratuit de 30 min, prototype en 2 à 6 semaines.
+- [Agence IA et automatisation en Haute-Savoie — AgenIA](https://www.agenia.pro/agence-ia-haute-savoie.html) : Audit, prototype et automatisation par IA pour les PME d'Annecy, du Genevois et de Haute-Savoie. Éditeur de logiciels métier, établi à Desingy (74).
+- [Agent WhatsApp et chatbot IA pour votre entreprise — AgenIA](https://www.agenia.pro/agent-whatsapp.html) : Un assistant qui répond à vos clients sur WhatsApp et sur votre site, 24 h/24 : demandes enregistrées, notes vocales comprises, relais à votre équipe.
+- [Huit calculateurs pour la restauration — Margeo](https://www.agenia.pro/essai-outils.html) : Coût de revient, prix de vente, prime cost, seuil de rentabilité, allergènes INCO : huit calculateurs compris dans Margeo, ouverts dès la démonstration.
+- [Blog AgenIA — IA appliquée, automatisation, PME](https://www.agenia.pro/blog/) : L'IA appliquée aux PME, sans battage : automatisation, prospection, gestion, coulisses de nos logiciels. Un article par semaine, sourcé et concret.
+- [Automatiser une prospection mal cadrée l'aggrave](https://www.agenia.pro/blog/automatiser-prospection-mal-cadree.html) : Automatiser une prospection sans l'avoir d'abord cadrée ne fait pas gagner de temps : ça envoie plus vite le même mauvais message, au même mauvais moment.
+- [20 tâches à automatiser en premier dans une PME](https://www.agenia.pro/blog/20-taches-a-automatiser.html) : Les tâches les plus rentables à automatiser dans une PME, classées par domaine, avec pour chacune ce qu'elle coûte à laisser manuelle.
+- [Auditer ses process avant d'automatiser — méthode PME](https://www.agenia.pro/blog/auditer-process-pme.html) : Automatiser un process qui n'a jamais été remis en question fait souvent plus de mal que de bien. Pourquoi l'audit doit précéder l'automatisation.
+- [Calculer le ROI d'une automatisation — formule et exemple](https://www.agenia.pro/blog/calculer-roi-automatisation.html) : La méthode simple pour savoir, avant de se lancer, si une automatisation est rentable pour votre PME — formule, exemple chiffré et erreurs à éviter.
+- [Agent IA sur WhatsApp : ce que les règles de Meta autorisent](https://www.agenia.pro/blog/agents-ia-whatsapp.html) : Agent IA sur WhatsApp : trois conditions imposées par Meta — consentement, fenêtre de 24 h, relais vers un humain. Ce que ça change et ce que ça coûte.
+- [Mentions légales — AgenIA](https://www.agenia.pro/mentions-legales.html) : Mentions légales et politique de confidentialité du site AgenIA (agenia.pro).
+
+## Pages in English
+
+- [AgenIA — AI software: margins, prospecting, real estate](https://www.agenia.pro/en/): AgenIA builds six AI products: Margeo, Prospeo, Keo, Planeo, Payo and Sales Hub — margins, prospecting, property, 3D plans, payroll, B2B sales.
+- [AI sales prospecting software — Prospeo](https://www.agenia.pro/en/prospeo.html): Prospeo targets prospects from a picture of your ideal client, builds the company profiles and follows every account through to the meeting.
+- [Estate agency automation software — Keo](https://www.agenia.pro/en/keo.html): Keo qualifies incoming enquiries, creates the CRM record without re-keying, replies immediately, confirms viewings and issues rent receipts as PDFs.
+- [See your planning drawings as a 3D house — Planeo](https://www.agenia.pro/en/planeo.html): Planeo turns your planning application drawings into a walkable 3D house, with the real sun and wind of the plot. Runs in the browser.
+- [AI and automation services for SMEs — AgenIA](https://www.agenia.pro/en/services.html): Invoices, follow-ups, requests, data entry, reporting: AgenIA automates your repetitive tasks with AI. Free 30-min audit, prototype in 2 to 6 weeks.
+- [English-speaking AI & automation agency near Geneva — AgenIA](https://www.agenia.pro/en/ai-agency-geneva-haute-savoie.html): Audit, prototype and AI automation for companies around Geneva, Annecy and Haute-Savoie. Software publisher based in France, working in English.
+- [WhatsApp AI agent & website chatbot for business — AgenIA](https://www.agenia.pro/en/whatsapp-ai-agent.html): An assistant that answers your customers on WhatsApp and on your website, 24/7: requests logged, voice notes understood, hand-over to your team.
+- [Eight calculators for restaurants — Margeo](https://www.agenia.pro/en/free-tools.html): Recipe cost, selling price, prime cost, break-even point, allergen table: eight calculators included in Margeo, open from the Margeo demo.
+- [AgenIA Blog — applied AI, automation, SMEs](https://www.agenia.pro/en/blog/): Applied AI for small companies, no hype: automation, prospecting, management, behind the scenes of our software. One sourced article a week.
+- [Automating unqualified prospecting only makes it worse](https://www.agenia.pro/en/blog/unqualified-prospecting-backfires.html): Automating prospecting without qualifying it first doesn't save time: it just sends the same wrong message faster, to more of the wrong people.
+- [20 tasks to automate first in a smaller company](https://www.agenia.pro/en/blog/20-tasks-to-automate.html): The tasks that pay back fastest when automated in a smaller company, sorted by area, each with what it costs while it stays manual.
+- [Audit your processes before you automate: a practical method](https://www.agenia.pro/en/blog/audit-before-you-automate.html): Automating a process nobody has ever questioned usually does more harm than good. Why the audit has to come before the automation.
+- [Working out the ROI of an automation — formula and example](https://www.agenia.pro/en/blog/automation-roi.html): The simple method for telling, before you commit, whether an automation pays for itself — the formula, a worked example and the mistakes to avoid.
+- [AI agents on WhatsApp: what Meta's rules actually allow](https://www.agenia.pro/en/blog/whatsapp-ai-agents.html): An AI agent on WhatsApp works under three Meta rules: prior consent, a 24-hour window and a hand-off to a human. What that changes, and what it costs.
+- [Legal notice — AgenIA](https://www.agenia.pro/en/legal-notice.html): Legal notice and privacy policy for the AgenIA website (agenia.pro), in English.

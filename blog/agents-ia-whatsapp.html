@@ -57,12 +57,68 @@
     "image": "https://www.agenia.pro/assets/og-image.jpg",
     "datePublished": "2026-11-03",
     "dateModified": "2026-11-03",
-    "author": { "@type": "Organization", "name": "AgenIA", "url": "https://www.agenia.pro/" },
+    "author": { "@type": "Organization", "@id": "https://www.agenia.pro/#organization", "name": "AgenIA", "url": "https://www.agenia.pro/" },
     "publisher": {
-      "@type": "Organization", "name": "AgenIA", "url": "https://www.agenia.pro/",
+      "@type": "Organization", "@id": "https://www.agenia.pro/#organization", "name": "AgenIA", "url": "https://www.agenia.pro/",
       "logo": { "@type": "ImageObject", "url": "https://www.agenia.pro/assets/logo_agenia-hd.png" }
     },
     "isAccessibleForFree": true
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Peut-on écrire en premier à un prospect sur WhatsApp ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Non, sauf exception précise. La politique de messagerie professionnelle de WhatsApp est explicite : une entreprise ne peut contacter quelqu'un que si cette personne lui a donné son numéro ou son identifiant, et si elle a donné son accord explicite pour recevoir des messages. C'est l'entreprise qui est seule responsable de la méthode de recueil de cet accord et de sa conformité au droit applicable — Meta ne valide rien en amont, il sanctionne après coup. Contrairement à l'email, il n'existe pas d'équivalent WhatsApp de la prospection à froid : sans consentement préalable, obtenu ailleurs (site, formulaire, point de vente), il n'y a pas de premier message possible."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qu'est-ce que la fenêtre de service client de 24 heures ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Une fois qu'un client a écrit, une fenêtre de 24 heures s'ouvre — et se réinitialise à chaque nouveau message de sa part. Pendant cette fenêtre, l'entreprise peut répondre librement, par texte, image ou tout autre format. Passé ce délai sans nouveau message du client, seul un modèle de message pré-approuvé par Meta (un « template ») peut être envoyé. Un agent IA ne peut donc jamais relancer spontanément un client avec un message rédigé à la volée : en dehors de la fenêtre, il doit choisir parmi des modèles déjà validés."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Un agent IA peut-il répondre seul, sans supervision ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il peut répondre seul pendant la fenêtre de 24 heures, mais à une condition que Meta rend obligatoire et non optionnelle : toute automatisation utilisée pour répondre doit s'accompagner d'un chemin d'escalade clair, rapide et direct vers un humain. Meta en liste les formes acceptées : transfert vers un agent humain dans la conversation, numéro de téléphone, email, formulaire de support, assistance sur le site, ou visite en magasin. Un agent IA qui répondrait en circuit fermé, sans aucune de ces portes de sortie, enfreint la politique même si chaque réponse qu'il donne est juste."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment Meta facture-t-il les messages envoyés par un agent IA ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Depuis le 1ᵉʳ juillet 2025, Meta facture au message délivré, et non plus à la conversation — un changement qui a redessiné tous les calculs de rentabilité faits avant cette date. Pour un agent IA construit par l'entreprise (ou par un prestataire comme AgenIA) et qui répond dans la fenêtre de 24 heures, les messages relèvent de la catégorie « Service », facturée à un tarif fixe par marché. Depuis le 1ᵉʳ août 2026, Meta propose aussi son propre agent IA natif, facturé différemment : au jeton, à 2 $ pour un million de jetons, un message consommant en général 20 000 à 25 000 jetons — soit environ 4 à 5 centimes de dollar par message. Le choix de l'architecture n'est donc pas qu'une question technique : il change directement le coût par message, et les deux options ne sont pas facturées sur la même base."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il passer par un prestataire technique pour y accéder ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "L'accès à la plateforme professionnelle WhatsApp (son API, distincte de l'application grand public) passe soit directement par l'API Cloud de Meta via un compte développeur, soit par un prestataire agréé — ce que Meta appelle aujourd'hui un « Solution Provider », anciennement « Business Service Provider » (BSP). Dans les deux cas, c'est la même plateforme et les mêmes règles : le prestataire change la facture et l'accompagnement technique, pas les obligations de consentement, de fenêtre ou d'escalade."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Quelles obligations pour une PME française, au-delà de Meta ?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La politique de Meta rappelle que l'entreprise reste seule responsable d'obtenir les consentements et de maintenir une politique de confidentialité à jour, « conformément au droit applicable » — pour une PME française, cela signifie le RGPD, pas seulement les règles WhatsApp. Elle interdit aussi explicitement de réutiliser les données obtenues via une conversation WhatsApp pour un usage étranger à cette conversation. Les deux obligations se recoupent mais ne se remplacent pas : être en règle avec Meta ne dispense pas de vérifier sa base légale de traitement, ni d'informer les personnes concernées."
+        }
+      }
+    ]
   }
   </script>
 </head>

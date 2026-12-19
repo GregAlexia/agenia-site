@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agenia — Logiciels IA : marges, prospection, immobilier</title>
-  <meta name="description" content="Agenia édite six logiciels IA : Margeo, Prospeo, Keo, Planeo, Payo et Sales Hub — marges, prospection, immobilier, plans 3D, paie, ventes B2B." />
+  <title>AgenIA — Logiciels IA : marges, prospection, immobilier</title>
+  <meta name="description" content="AgenIA édite six logiciels IA : Margeo, Prospeo, Keo, Planeo, Payo et Sales Hub — marges, prospection, immobilier, plans 3D, paie, ventes B2B." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#f0efe8" />
   <link rel="canonical" href="https://www.agenia.pro/" />
@@ -28,8 +28,8 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AgenIA" />
-  <meta property="og:title" content="Agenia — Développez votre business, on automatise vos process" />
-  <meta property="og:description" content="Margeo pour vos marges, Prospeo pour votre prospection, Keo pour votre agence immobilière, Planeo pour vos plans 3D, Payo pour la paie de vos prestataires, Sales Hub pour vos ventes B2B — des logiciels édités et opérés par Agenia." />
+  <meta property="og:title" content="AgenIA — Développez votre business, on automatise vos process" />
+  <meta property="og:description" content="Margeo pour vos marges, Prospeo pour votre prospection, Keo pour votre agence immobilière, Planeo pour vos plans 3D, Payo pour la paie de vos prestataires, Sales Hub pour vos ventes B2B — des logiciels édités et opérés par AgenIA." />
   <meta property="og:url" content="https://www.agenia.pro/" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:image" content="https://www.agenia.pro/assets/og-image.jpg" />
@@ -39,8 +39,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Agenia — Développez votre business, on automatise vos process" />
-  <meta name="twitter:description" content="Margeo pour vos marges, Prospeo pour votre prospection, Keo pour votre agence immobilière, Planeo pour vos plans 3D, Payo pour la paie de vos prestataires, Sales Hub pour vos ventes B2B — des logiciels édités et opérés par Agenia." />
+  <meta name="twitter:title" content="AgenIA — Développez votre business, on automatise vos process" />
+  <meta name="twitter:description" content="Margeo pour vos marges, Prospeo pour votre prospection, Keo pour votre agence immobilière, Planeo pour vos plans 3D, Payo pour la paie de vos prestataires, Sales Hub pour vos ventes B2B — des logiciels édités et opérés par AgenIA." />
   <meta name="twitter:image" content="https://www.agenia.pro/assets/og-image.jpg" />
 
   <!-- Sécurité : Content-Security-Policy (polices auto-hébergées, envoi formulaire vers Web3Forms uniquement) -->
@@ -60,6 +60,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://www.agenia.pro/#organization",
     "name": "AgenIA",
     "url": "https://www.agenia.pro/",
     "logo": "https://www.agenia.pro/assets/logo_agenia-hd.png",
@@ -75,8 +76,8 @@
       "addressRegion": "Haute-Savoie",
       "addressCountry": "FR"
     },
-    "areaServed": "FR",
-    "knowsLanguage": "fr",
+    "areaServed": [{ "@type": "Country", "name": "France" }, { "@type": "Country", "name": "Switzerland" }],
+    "knowsLanguage": ["fr", "en"],
     "legalName": "AgenIA",
     "identifier": {
       "@type": "PropertyValue",
@@ -84,12 +85,12 @@
       "value": "Thonon-les-Bains 108 486 598"
     },
     "brand": [
-      { "@type": "Brand", "name": "Margeo" },
-      { "@type": "Brand", "name": "Prospeo" },
-      { "@type": "Brand", "name": "Keo" },
-      { "@type": "Brand", "name": "Planeo" },
-      { "@type": "Brand", "name": "Payo" },
-      { "@type": "Brand", "name": "Sales Hub" }
+      { "@type": "Brand", "name": "Margeo", "url": "https://margeo.agenia.pro" },
+      { "@type": "Brand", "name": "Prospeo", "url": "https://prospeo.agenia.pro" },
+      { "@type": "Brand", "name": "Keo", "url": "https://keo.agenia.pro" },
+      { "@type": "Brand", "name": "Planeo", "url": "https://planeo.agenia.pro" },
+      { "@type": "Brand", "name": "Payo", "url": "https://payo.agenia.pro" },
+      { "@type": "Brand", "name": "Sales Hub", "url": "https://sales-hub.agenia.pro" }
     ],
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61594047287299",
@@ -174,6 +175,7 @@
     "inLanguage": "fr-FR",
     "publisher": {
       "@type": "Organization",
+      "@id": "https://www.agenia.pro/#organization",
       "name": "AgenIA",
       "logo": { "@type": "ImageObject", "url": "https://www.agenia.pro/assets/logo_agenia-hd.png" }
     },
@@ -244,6 +246,9 @@
         <h1 class="hero__title reveal">
           Développez <span class="grad-text">votre business</span>. On&nbsp;automatise <span class="grad-text">vos process</span>.
         </h1>
+        <p class="hero__lead reveal">
+          AgenIA est un éditeur de logiciels IA et une agence d'automatisation pour les PME et ETI, établi en Haute-Savoie, entre Annecy et Genève.
+        </p>
         <!-- Vidéo auto-hébergée, pas YouTube : aucun tiers, donc pas de façade
              à scripter. preload="none" ne charge que l'affiche — les 10 Mo ne
              partent qu'au clic, jamais d'office sur un téléphone.
