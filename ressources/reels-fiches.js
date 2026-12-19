@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "heures", titre: "L'automatisation, ça te rapporte combien ? Le calcul en 4 étapes",
+      resume: "Quatre étapes pour savoir si une tâche vaut la peine d'être automatisée, avec un exemple et la consigne à copier.",
+      limite: "C'est une estimation : le temps gagné ne vaut de l'argent que si tu l'utilises. Prévois du suivi chaque année, et refais le calcul de l'IA à la calculatrice.",
+      prompt: "Aide-moi à calculer si automatiser une tâche est rentable.\nMa tâche : [nom de la tâche]\nDurée à chaque fois : [minutes]\nNombre de fois par an : [nombre]\nCoût horaire, cotisations comprises : [euros]\nMise en place : [euros]\nAbonnement et suivi par an : [euros]\n\nDonne, en montrant chaque opération :\n1. les heures passées par an ;\n2. ce que la tâche coûte par an ;\n3. le gain net la première année, puis les années suivantes ;\n4. le nombre de mois pour rembourser la mise en place.\nN'invente aucun chiffre : s'il en manque un, demande-le-moi.",
+      liens: [["Le simulateur de l'Urssaf pour les employeurs", "https://www.urssaf.fr/accueil/outils-documentation/simulateurs/cotisations-employeur.html"], ["Le coût horaire du travail en 2025 (Insee)", "https://www.insee.fr/fr/statistiques/9036065"], ["Notre guide pour calculer la rentabilité", "https://www.agenia.pro/blog/calculer-roi-automatisation.html"]] },
     { code: "distance", titre: "TailRemote : ouvre ton PC depuis ton téléphone",
       resume: "Un outil gratuit et open source pour voir et contrôler ton ordinateur à distance, dans le navigateur de ton téléphone.",
       limite: "Projet très récent : le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité. Il faut un réseau privé (Tailscale, VPN ou réseau local). Commence par un ordinateur sans données sensibles.",
