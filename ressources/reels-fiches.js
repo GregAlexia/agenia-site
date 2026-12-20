@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "efface", titre: "Fais-toi effacer des fichiers des courtiers de données",
+      resume: "Un script gratuit, vu sur GitHub, écrit et suit pour toi les demandes de suppression envoyées aux courtiers de données.",
+      limite: "Rien ne prouve qu'un courtier t'a vraiment effacé : l'outil dit « ils disent avoir supprimé ». La liste vient des registres américains. Tu signes et tu envoies chaque lettre, sous ta responsabilité. Ce n'est pas un avis juridique.",
+      liens: [["Le script sur GitHub (en anglais)", "https://github.com/gary23w/f-ck_data_brokers"], ["Python, à télécharger gratuitement", "https://www.python.org/downloads/"]] },
     { code: "heures", titre: "L'automatisation, ça te rapporte combien ? Le calcul en 4 étapes",
       resume: "Quatre étapes pour savoir si une tâche vaut la peine d'être automatisée, avec un exemple et la consigne à copier.",
       limite: "C'est une estimation : le temps gagné ne vaut de l'argent que si tu l'utilises. Prévois du suivi chaque année, et refais le calcul de l'IA à la calculatrice.",
