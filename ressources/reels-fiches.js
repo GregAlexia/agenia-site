@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "profil", titre: "Ton entreprise dans ChatGPT : revendique ta fiche",
+      resume: "OpenAI propose en bêta le Business Hub : revendique la fiche de ton entreprise dans ChatGPT, corrige ses infos, teste son agent.",
+      limite: "Revendiquer ta fiche ne garantit pas d'être plus visible : OpenAI l'écrit lui-même. C'est une bêta, l'éligibilité dépend de ton activité et de ton pays, et tu réponds des informations et des consignes que tu donnes.",
+      prompt: "Je suis un client qui cherche [type de produit ou de service] à [ville ou région].\n1. Quelles entreprises me recommanderais-tu, et pourquoi ?\n2. Que sais-tu de l'entreprise [nom de ton entreprise] : activité, adresse, horaires, offre, site web ?\n3. Indique pour chaque information la source sur laquelle tu t'appuies.\nSi tu ne sais pas, dis-le plutôt que de supposer.",
+      liens: [["L'annonce d'OpenAI (en anglais)", "https://openai.com/index/introducing-businesses-chatgpt/"], ["L'aide d'OpenAI sur le Business Hub (en anglais)", "https://help.openai.com/en/articles/20001635-business-hub-setup"], ["Les règles des agents d'entreprise (OpenAI, en anglais)", "https://openai.com/policies/business-agents-policy/"]] },
     { code: "efface", titre: "Fais-toi effacer des fichiers des courtiers de données",
       resume: "Un script gratuit, vu sur GitHub, écrit et suit pour toi les demandes de suppression envoyées aux courtiers de données.",
       limite: "Rien ne prouve qu'un courtier t'a vraiment effacé : l'outil dit « ils disent avoir supprimé ». La liste vient des registres américains. Tu signes et tu envoies chaque lettre, sous ta responsabilité. Ce n'est pas un avis juridique.",
