@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "jeu", titre: "Game-Anything : apprendre n'importe quoi en jouant",
+      resume: "Un projet gratuit et open source (licence MIT) vu sur GitHub : des jeux pour apprendre, et un outil pour que ton assistant de code fabrique le tien.",
+      limite: "Les jeux sont en anglais ou en chinois. Créer un jeu demande Node.js 20.10+, Python 3.10+ et un assistant de code. Le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité.",
+      liens: [["Game-Anything sur GitHub (en anglais)", "https://github.com/HKUDS/Game-Anything"], ["GameHub : les jeux en ligne (en anglais)", "https://agx.cool/#/gamehub"], ["Exemple : Light the Town, l'électricité (en anglais)", "https://circuits.gameanything.cc/game/index.html?lang=en"]] },
     { code: "profil", titre: "Ton entreprise dans ChatGPT : revendique ta fiche",
       resume: "OpenAI propose en bêta le Business Hub : revendique la fiche de ton entreprise dans ChatGPT, corrige ses infos, teste son agent.",
       limite: "Revendiquer ta fiche ne garantit pas d'être plus visible : OpenAI l'écrit lui-même. C'est une bêta, l'éligibilité dépend de ton activité et de ton pays, et tu réponds des informations et des consignes que tu donnes.",
