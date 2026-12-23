@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "reels", titre: "LumReels : ton texte devient une vidéo verticale",
+      resume: "Un outil gratuit et open source (licence MIT) vu sur GitHub : tu tapes un texte, une IA code la scène et sort une vidéo 9:16 avec musique et voix off.",
+      limite: "La voix off est en anglais ou en vietnamien, pas en français. Il faut brancher une IA : une clé d'API payante, Claude Code, ou un modèle local avec Ollama ou LM Studio. Le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité.",
+      liens: [["LumReels sur GitHub (installation, en anglais)", "https://github.com/lumtekvn/lumreels"], ["Les styles en vidéo (en anglais)", "https://reels.lumtek.net"]] },
     { code: "jeu", titre: "Game-Anything : apprendre n'importe quoi en jouant",
       resume: "Un projet gratuit et open source (licence MIT) vu sur GitHub : des jeux pour apprendre, et un outil pour que ton assistant de code fabrique le tien.",
       limite: "Les jeux sont en anglais ou en chinois. Créer un jeu demande Node.js 20.10+, Python 3.10+ et un assistant de code. Le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité.",
