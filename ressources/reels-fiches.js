@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "estimation", titre: "Un devis prêt avant de raccrocher : le flux n8n en 3 étapes",
+      resume: "Pendant l'appel, un formulaire ; les prix lus dans ta grille Google Sheets ; le devis t'attend en brouillon dans Gmail. Tu relis, puis tu envoies.",
+      limite: "Rien ne part tout seul : le devis reste un brouillon que tu relis. Les prix viennent de ta grille ; ceux de la vidéo sont un exemple. Il faut un serveur n8n et tes comptes Google.",
+      liens: [["Le nœud Form Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger/"], ["Le nœud Google Sheets (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/"], ["Les brouillons Gmail dans n8n (en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/draft-operations/"]] },
     { code: "reels", titre: "LumReels : ton texte devient une vidéo verticale",
       resume: "Un outil gratuit et open source (licence MIT) vu sur GitHub : tu tapes un texte, une IA code la scène et sort une vidéo 9:16 avec musique et voix off.",
       limite: "La voix off est en anglais ou en vietnamien, pas en français. Il faut brancher une IA : une clé d'API payante, Claude Code, ou un modèle local avec Ollama ou LM Studio. Le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité.",
