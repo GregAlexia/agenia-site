@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "nuit", titre: "Sleepytoken : ton abonnement IA travaille pendant que tu dors",
+      resume: "Un outil gratuit et open source (licence MIT) vu sur GitHub : il lit tes notes, choisit les idées jamais lancées et tes agents IA les avancent la nuit.",
+      limite: "Il faut un agent en ligne de commande (Claude Code, Codex, Gemini CLI…) et un ordinateur branché toute la nuit. Pour la plupart des agents, « ne rien publier ni envoyer » n'est qu'une consigne. Le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité.",
+      liens: [["Sleepytoken sur GitHub (installation et sécurité, en anglais)", "https://github.com/erkamyaman/sleepytoken"], ["Les versions à télécharger (en anglais)", "https://github.com/erkamyaman/sleepytoken/releases"]] },
     { code: "estimation", titre: "Un devis prêt avant de raccrocher : le flux n8n en 3 étapes",
       resume: "Pendant l'appel, un formulaire ; les prix lus dans ta grille Google Sheets ; le devis t'attend en brouillon dans Gmail. Tu relis, puis tu envoies.",
       limite: "Rien ne part tout seul : le devis reste un brouillon que tu relis. Les prix viennent de ta grille ; ceux de la vidéo sont un exemple. Il faut un serveur n8n et tes comptes Google.",
