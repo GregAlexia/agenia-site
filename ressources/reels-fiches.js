@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "qwen", titre: "Qwen4 : l'IA gratuite qui lit tes documents chez toi",
+      resume: "Un modèle ouvert et gratuit qui lit le texte et les images, et tourne sur ta propre machine : tes fichiers ne partent pas sur un serveur.",
+      limite: "Il faut une machine solide : LM Studio indique 22 Go de mémoire au minimum, et le modèle pèse 37 Go chez Ollama. Fais un premier essai sans données personnelles et relis toujours ses réponses.",
+      liens: [["La fiche du modèle (Hugging Face, en anglais)", "https://huggingface.co/Qwen/Qwen4-35B-A3B"], ["Le modèle dans LM Studio (en anglais)", "https://lmstudio.ai/models/qwen/qwen4-35b-a3b"], ["Le modèle dans Ollama (en anglais)", "https://ollama.com/library/qwen4:35b-a3b"]] },
     { code: "prive", titre: "3 réglages ChatGPT pour protéger tes données",
       resume: "Trois réglages à faire dans ChatGPT avant d'y coller une information d'entreprise : l'entraînement, le chat temporaire et les liens partagés.",
       limite: "Couper l'entraînement vaut pour les nouvelles conversations, pas pour les anciennes. Un chat temporaire peut être gardé jusqu'à 30 jours pour la sécurité. Ne colle jamais de données confidentielles de tes clients.",
