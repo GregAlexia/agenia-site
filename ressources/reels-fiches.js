@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "reunion", titre: "Le compte rendu de réunion se fait tout seul : le flux n8n en 3 étapes",
+      resume: "Tu déposes l'enregistrement dans un formulaire n8n, OpenAI le transcrit, l'IA écrit le résumé et les tâches par personne en brouillon Gmail. Tu relis, puis tu envoies.",
+      limite: "Préviens les participants avant d'enregistrer. Un fichier audio de 25 Mo au plus par transcription (limite d'OpenAI). La transcription passe par OpenAI : n'y envoie pas ce qui doit rester chez toi. Le brouillon se relit toujours.",
+      liens: [["Le nœud Form Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.formtrigger/"], ["La transcription audio dans n8n (en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/audio-operations/"], ["Les brouillons Gmail dans n8n (en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/draft-operations/"]] },
     { code: "nuit", titre: "Sleepytoken : ton abonnement IA travaille pendant que tu dors",
       resume: "Un outil gratuit et open source (licence MIT) vu sur GitHub : il lit tes notes, choisit les idées jamais lancées et tes agents IA les avancent la nuit.",
       limite: "Il faut un agent en ligne de commande (Claude Code, Codex, Gemini CLI…) et un ordinateur branché toute la nuit. Pour la plupart des agents, « ne rien publier ni envoyer » n'est qu'une consigne. Le nombre d'étoiles mesure l'intérêt du moment, pas la fiabilité.",
