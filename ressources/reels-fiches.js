@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "prive", titre: "3 réglages ChatGPT pour protéger tes données",
+      resume: "Trois réglages à faire dans ChatGPT avant d'y coller une information d'entreprise : l'entraînement, le chat temporaire et les liens partagés.",
+      limite: "Couper l'entraînement vaut pour les nouvelles conversations, pas pour les anciennes. Un chat temporaire peut être gardé jusqu'à 30 jours pour la sécurité. Ne colle jamais de données confidentielles de tes clients.",
+      liens: [["Contrôle des données : FAQ (OpenAI, en anglais)", "https://help.openai.com/en/articles/7730893-data-controls-faq"], ["Le chat temporaire : FAQ (OpenAI, en anglais)", "https://help.openai.com/en/articles/8914046-temporary-chat-faq"], ["Les liens partagés : FAQ (OpenAI, en anglais)", "https://help.openai.com/en/articles/7925741-chatgpt-shared-links-faq"]] },
     { code: "reunion", titre: "Le compte rendu de réunion se fait tout seul : le flux n8n en 3 étapes",
       resume: "Tu déposes l'enregistrement dans un formulaire n8n, OpenAI le transcrit, l'IA écrit le résumé et les tâches par personne en brouillon Gmail. Tu relis, puis tu envoies.",
       limite: "Préviens les participants avant d'enregistrer. Un fichier audio de 25 Mo au plus par transcription (limite d'OpenAI). La transcription passe par OpenAI : n'y envoie pas ce qui doit rester chez toi. Le brouillon se relit toujours.",
