@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "voeux", titre: "Tes vœux clients personnalisés en 2 min : le prompt",
+      resume: "Un prompt à copier pour écrire à chaque client un vœu 2027 qui parle de lui, et pas le même texte pour tous.",
+      limite: "L'IA peut inventer un détail : relis chaque message avant de l'envoyer. Ne mets ni mail, ni téléphone, ni information confidentielle dans l'IA, et envoie toi-même, un par un.",
+      prompt: "Écris mes vœux 2027 pour chacun des clients de la liste ci-dessous. Pour chacun, 4 phrases, 60 mots au plus : 1. un merci pour une chose précise faite ensemble ; 2. ce que j'ai apprécié chez lui ; 3. un souhait lié à son projet 2027 ; 4. des vœux simples pour lui et son équipe.\nRègles : vouvoiement, ton chaleureux, aucune formule toute faite ni superlatif. N'invente rien : s'il manque une info, écris [À COMPLÉTER]. Donne 2 versions par client : sobre et chaleureuse.\nMa liste, une ligne par client (prénom ; ce qu'on a fait ensemble ; ce que j'apprécie ; son projet 2027) :\n[COLLE TA LISTE ICI]",
+      liens: [["L'audit offert d'AgenIA", "https://agenia.pro/audit"]] },
     { code: "accueil", titre: "L'accueil d'un nouveau client sans rien oublier (épisode 9)",
       resume: "Un nouveau client ajouté dans ton tableau Google Sheets, et n8n prépare le reste : son dossier Google Drive et le mail de bienvenue en brouillon Gmail.",
       limite: "La liste des pièces à fournir et le texte du mail, c'est toi qui les écris : le flux ne les invente pas. Le mail reste en brouillon, rien ne part sans ta relecture. Le « 14 tâches → 1 ligne » de la vidéo est une scène de démonstration.",
