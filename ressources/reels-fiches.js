@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "telephone", titre: "DroidPod : ton agent IA pilote un téléphone Android de secours",
+      resume: "Une appli gratuite et open source vue sur GitHub fait d'un vieux téléphone Android un serveur MCP : ton agent IA lit l'écran, ouvre les applis, résume les notifications.",
+      limite: "Un téléphone de secours, jamais le tien : l'agent voit l'écran et les notifications, et un texte affiché peut le tromper. Pas de code PIN, de schéma ni de mot de passe. Non testé par nous. Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
+      liens: [["DroidPod sur GitHub (en anglais)", "https://github.com/HyunSeob/droidpod"], ["Installer et connecter DroidPod (en anglais)", "https://hyunseob.github.io/droidpod/install.html"], ["Tailscale (en anglais)", "https://tailscale.com"]] },
     { code: "bureau", titre: "MRNote : notes, tableau blanc et fichiers Office dans un seul outil",
       resume: "Un espace de travail open source vu dans les tendances GitHub : il se présente comme une alternative à Notion, Miro et Microsoft Office.",
       limite: "Le code ouvert (AGPL-3.0) couvre les éditeurs. L'IA, les comptes et le travail à plusieurs passent par le service de l'éditeur, qui a des offres payantes. Évite les données sensibles. Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
