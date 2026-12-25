@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "accueil", titre: "L'accueil d'un nouveau client sans rien oublier (épisode 9)",
+      resume: "Un nouveau client ajouté dans ton tableau Google Sheets, et n8n prépare le reste : son dossier Google Drive et le mail de bienvenue en brouillon Gmail.",
+      limite: "La liste des pièces à fournir et le texte du mail, c'est toi qui les écris : le flux ne les invente pas. Le mail reste en brouillon, rien ne part sans ta relecture. Le « 14 tâches → 1 ligne » de la vidéo est une scène de démonstration.",
+      liens: [["Google Sheets Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.googlesheetstrigger"], ["Google Drive : créer un dossier (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googledrive/folder-operations"], ["Gmail : créer un brouillon (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/draft-operations"], ["Schedule Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger"]] },
     { code: "annee", titre: "4 phrases pour préparer 2027 avec ton assistant IA",
       resume: "Quatre consignes à coller l'une après l'autre dans la même conversation : le bilan de ton année, ce qui t'a fait perdre du temps, trois objectifs, le plan de janvier.",
       limite: "N'écris ni nom ni chiffre de client dans la conversation : parle de ton activité en termes généraux. L'IA propose, c'est toi qui choisis tes objectifs.",
