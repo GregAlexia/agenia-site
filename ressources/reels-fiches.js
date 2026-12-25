@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "annee", titre: "4 phrases pour préparer 2027 avec ton assistant IA",
+      resume: "Quatre consignes à coller l'une après l'autre dans la même conversation : le bilan de ton année, ce qui t'a fait perdre du temps, trois objectifs, le plan de janvier.",
+      limite: "N'écris ni nom ni chiffre de client dans la conversation : parle de ton activité en termes généraux. L'IA propose, c'est toi qui choisis tes objectifs.",
+      prompt: "Pose-moi 10 questions sur mon année 2026, une par une. Attends ma réponse avant de poser la suivante.\n\nD'après mes réponses, qu'est-ce qui m'a fait perdre du temps ?\n\nPropose-moi 3 objectifs pour 2027, pas plus.\n\nDécoupe le premier objectif en actions, semaine par semaine.",
+      liens: [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/"], ["Claude", "https://claude.ai/"]] },
     { code: "qwen", titre: "Qwen4 : l'IA gratuite qui lit tes documents chez toi",
       resume: "Un modèle ouvert et gratuit qui lit le texte et les images, et tourne sur ta propre machine : tes fichiers ne partent pas sur un serveur.",
       limite: "Il faut une machine solide : LM Studio indique 22 Go de mémoire au minimum, et le modèle pèse 37 Go chez Ollama. Fais un premier essai sans données personnelles et relis toujours ses réponses.",
