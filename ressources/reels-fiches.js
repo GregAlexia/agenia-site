@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "bureau", titre: "MRNote : notes, tableau blanc et fichiers Office dans un seul outil",
+      resume: "Un espace de travail open source vu dans les tendances GitHub : il se présente comme une alternative à Notion, Miro et Microsoft Office.",
+      limite: "Le code ouvert (AGPL-3.0) couvre les éditeurs. L'IA, les comptes et le travail à plusieurs passent par le service de l'éditeur, qui a des offres payantes. Évite les données sensibles. Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
+      liens: [["MRNote sur GitHub (en anglais)", "https://github.com/mrnote-ai/MRNote"], ["La version en ligne (site de l'éditeur)", "https://mr-note.com/en"]] },
     { code: "voeux", titre: "Tes vœux clients personnalisés en 2 min : le prompt",
       resume: "Un prompt à copier pour écrire à chaque client un vœu 2027 qui parle de lui, et pas le même texte pour tous.",
       limite: "L'IA peut inventer un détail : relis chaque message avant de l'envoyer. Ne mets ni mail, ni téléphone, ni information confidentielle dans l'IA, et envoie toi-même, un par un.",
