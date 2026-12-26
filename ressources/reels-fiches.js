@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "stock", titre: "Épisode 10 : plus jamais en rupture de stock",
+      resume: "Un seuil par produit dans Google Sheets, un flux n8n qui lit le tableau chaque matin, et le bon de commande qui t'attend en brouillon dans Gmail.",
+      limite: "Le flux ne voit que ce qui est écrit dans ton tableau : si le stock n'est pas mis à jour après les ventes, l'alerte arrive trop tard ou à tort. Le bon de commande reste un brouillon : c'est toi qui vérifies les quantités et qui l'envoies.",
+      prompt: "=SI(B2=MIN(B2,C2),\"OUI\",\"\")\n\nB2 = le stock, C2 = le seuil d'alerte : la formule écrit OUI quand le stock est au seuil ou en dessous. À recopier vers le bas. Si ton tableur refuse la formule, remplace les virgules par des points-virgules.",
+      liens: [["Schedule Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger"], ["Google Sheets, Get Row(s) (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations"], ["Gmail, créer un brouillon (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/draft-operations"]] },
     { code: "telephone", titre: "DroidPod : ton agent IA pilote un téléphone Android de secours",
       resume: "Une appli gratuite et open source vue sur GitHub fait d'un vieux téléphone Android un serveur MCP : ton agent IA lit l'écran, ouvre les applis, résume les notifications.",
       limite: "Un téléphone de secours, jamais le tien : l'agent voit l'écran et les notifications, et un texte affiché peut le tromper. Pas de code PIN, de schéma ni de mot de passe. Non testé par nous. Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
