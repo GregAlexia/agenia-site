@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "bots", titre: "n8n Werk : l'espace gratuit pour tes agents et bots IA",
+      resume: "n8n Werk, publié par n8n Labs (licence Apache 2.0) : un espace pour lancer des agents IA, confier des tâches récurrentes à des bots et brancher tes outils.",
+      limite: "Aperçu de recherche : attends-toi à des accrocs. Windows expérimental, pas de version hébergée ni d'offre équipe, ton propre modèle à brancher, données d'usage collectées (désactivables). Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
+      liens: [["Le dépôt n8n Werk sur GitHub (en anglais)", "https://github.com/n8n-io/werk"], ["Les installateurs de la dernière version (GitHub)", "https://github.com/n8n-io/werk/releases/latest"]] },
     { code: "vocal", titre: "Ultron : l'assistant vocal gratuit pour ton téléphone Android",
       resume: "Open Ultron, projet open source repéré sur GitHub : tu parles à ton téléphone, il répond à voix haute, et son mode Pilot peut taper et faire défiler à ta place.",
       limite: "Version de test, installée hors du Play Store, sans iPhone. L'appli parle anglais, hindi ou portugais du Brésil : pas encore français. Avec la clé gratuite de Google, tes envois peuvent servir à Google. Outil non testé par nous.",
