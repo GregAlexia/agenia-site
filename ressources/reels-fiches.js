@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "vocal", titre: "Ultron : l'assistant vocal gratuit pour ton téléphone Android",
+      resume: "Open Ultron, projet open source repéré sur GitHub : tu parles à ton téléphone, il répond à voix haute, et son mode Pilot peut taper et faire défiler à ta place.",
+      limite: "Version de test, installée hors du Play Store, sans iPhone. L'appli parle anglais, hindi ou portugais du Brésil : pas encore français. Avec la clé gratuite de Google, tes envois peuvent servir à Google. Outil non testé par nous.",
+      liens: [["Le projet Open Ultron sur GitHub (en anglais)", "https://github.com/codeWithNitish01/OpenUltron"], ["La page de téléchargement de l'appli Android (en anglais)", "https://github.com/codeWithNitish01/OpenUltron/releases/tag/android-v1.0.7-test"], ["Le guide d'installation Android (en anglais)", "https://github.com/codeWithNitish01/OpenUltron/blob/HEAD/docs/getting-started/android.md"]] },
     { code: "stock", titre: "Épisode 10 : plus jamais en rupture de stock",
       resume: "Un seuil par produit dans Google Sheets, un flux n8n qui lit le tableau chaque matin, et le bon de commande qui t'attend en brouillon dans Gmail.",
       limite: "Le flux ne voit que ce qui est écrit dans ton tableau : si le stock n'est pas mis à jour après les ventes, l'alerte arrive trop tard ou à tort. Le bon de commande reste un brouillon : c'est toi qui vérifies les quantités et qui l'envoies.",
