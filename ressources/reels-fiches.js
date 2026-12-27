@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "reglages", titre: "4 réglages avant de laisser un agent ChatGPT lire tes mails",
+      resume: "Avant de confier ta boîte mail à un agent ChatGPT (un « dot ») : ce qu'il peut lire, ce qu'il n'envoie pas, et comment garder la main.",
+      limite: "Un agent peut se tromper, même en suivant tes consignes : relis tout ce qui part. Changer un mot de passe ou payer reste à toi. Les noms exacts des options peuvent varier selon l'appareil.",
+      prompt: "Prépare des brouillons de réponse à mes mails. N'envoie rien sans mon accord, même à un client que je connais. Si tu hésites, demande-moi.",
+      liens: [["Bien démarrer avec ton dot (aide OpenAI, en anglais)", "https://help.openai.com/en/articles/20001530-getting-started-with-your-dot"], ["Confidentialité des dots (OpenAI, en anglais)", "https://openai.com/security-and-privacy/dots-privacy/"], ["Les dots ouverts à plus d'offres (OpenAI, en anglais)", "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"]] },
     { code: "planning", titre: "Épisode 11 : le planning part tout seul chaque dimanche",
       resume: "Ton planning dans Google Sheets, un flux n8n qui se lance chaque dimanche, et chaque personne reçoit ses horaires par mail.",
       limite: "Le flux envoie ce qui est écrit dans le tableau : s'il n'est pas à jour avant l'heure d'envoi, ton équipe reçoit de vieux horaires. Les 8 messages de la vidéo sont une scène de démonstration.",
