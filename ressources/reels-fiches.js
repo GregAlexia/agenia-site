@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "clauses", titre: "4 phrases à coller dans ChatGPT avant de signer un contrat",
+      resume: "Quatre consignes à coller l'une après l'autre avec ton contrat : le résumé, ce qui t'engage, les clauses défavorables, les questions à poser avant de signer.",
+      limite: "L'IA peut oublier ou mal comprendre une clause : relis tout le contrat toi-même. Retire les noms et les montants avant de le coller. Pour un gros enjeu, fais-le relire par un avocat ou un juriste.",
+      prompt: "Résume ce contrat en 10 lignes : qui doit quoi, à qui, et quand.\n\nListe la durée, la reconduction, le préavis et les pénalités. Cite l'article pour chacun.\n\nQuelles clauses sont défavorables pour moi ? Explique simplement.\n\nPrépare 3 questions à poser avant de signer.",
+      liens: [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/"], ["Claude", "https://claude.ai/"]] },
     { code: "bots", titre: "n8n Werk : l'espace gratuit pour tes agents et bots IA",
       resume: "n8n Werk, publié par n8n Labs (licence Apache 2.0) : un espace pour lancer des agents IA, confier des tâches récurrentes à des bots et brancher tes outils.",
       limite: "Aperçu de recherche : attends-toi à des accrocs. Windows expérimental, pas de version hébergée ni d'offre équipe, ton propre modèle à brancher, données d'usage collectées (désactivables). Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
