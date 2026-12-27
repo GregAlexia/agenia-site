@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "flux", titre: "n8n gratuit sur ton PC : le tuto pas à pas",
+      resume: "n8n automatise tes tâches répétitives et se connecte à plus de 1 500 services. Voici comment l'installer chez toi, d'après son README sur GitHub.",
+      limite: "Gratuit pour l'usage interne de ton entreprise ou un usage personnel, pas pour le revendre (licence Sustainable Use, « fair-code » et non open source au sens strict). Le script demande Docker. Outil non testé par nous.",
+      liens: [["n8n sur GitHub (en anglais)", "https://github.com/n8n-io/n8n"], ["La licence de n8n (en anglais)", "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"], ["Installer n8n avec Docker (documentation, en anglais)", "https://docs.n8n.io/hosting/installation/docker/"], ["Les modèles de flux n8n (en anglais)", "https://n8n.io/workflows"]] },
     { code: "reglages", titre: "4 réglages avant de laisser un agent ChatGPT lire tes mails",
       resume: "Avant de confier ta boîte mail à un agent ChatGPT (un « dot ») : ce qu'il peut lire, ce qu'il n'envoie pas, et comment garder la main.",
       limite: "Un agent peut se tromper, même en suivant tes consignes : relis tout ce qui part. Changer un mot de passe ou payer reste à toi. Les noms exacts des options peuvent varier selon l'appareil.",
