@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "planning", titre: "Épisode 11 : le planning part tout seul chaque dimanche",
+      resume: "Ton planning dans Google Sheets, un flux n8n qui se lance chaque dimanche, et chaque personne reçoit ses horaires par mail.",
+      limite: "Le flux envoie ce qui est écrit dans le tableau : s'il n'est pas à jour avant l'heure d'envoi, ton équipe reçoit de vieux horaires. Les 8 messages de la vidéo sont une scène de démonstration.",
+      prompt: "Champ To du nœud Gmail : {{ $json.Email }}\nChamp Subject : Ton planning de la semaine\nChamp Message :\nBonjour {{ $json.Nom }},\nVoici tes horaires de la semaine :\nLundi : {{ $json.Lundi }}\nMardi : {{ $json.Mardi }}\nMercredi : {{ $json.Mercredi }}\nJeudi : {{ $json.Jeudi }}\nVendredi : {{ $json.Vendredi }}\nSamedi : {{ $json.Samedi }}\nDimanche : {{ $json.Dimanche }}\nBonne semaine !",
+      liens: [["Schedule Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger"], ["Google Sheets, Get Row(s) (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations"], ["Gmail, Send a message (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/message-operations"], ["Un nœud traite chaque ligne (n8n, en anglais)", "https://docs.n8n.io/build/work-with-data/understand-n8ns-data-structure"]] },
     { code: "clauses", titre: "4 phrases à coller dans ChatGPT avant de signer un contrat",
       resume: "Quatre consignes à coller l'une après l'autre avec ton contrat : le résumé, ce qui t'engage, les clauses défavorables, les questions à poser avant de signer.",
       limite: "L'IA peut oublier ou mal comprendre une clause : relis tout le contrat toi-même. Retire les noms et les montants avant de le coller. Pour un gros enjeu, fais-le relire par un avocat ou un juriste.",
