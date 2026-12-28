@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "tableur", titre: "Tes tableaux avec Claude : trésorerie, devis, budget",
+      resume: "Claude Sheets construit une feuille de calcul à partir d'une simple demande. Ouvert à toutes les offres de Claude, gratuite comprise, depuis le 17 décembre 2026.",
+      limite: "Claude construit des formules, il ne connaît pas ton entreprise : relis les hypothèses avec qui connaît les chiffres, vérifie chaque total important et ne saisis ni noms de clients ou de salariés, ni coordonnées bancaires.",
+      prompt: "Construisez-moi un prévisionnel de trésorerie sur 12 mois, de [mois de départ] à [mois de fin], pour une entreprise de [secteur] de [nombre] salariés.\nUn onglet « Hypothèses » avec : trésorerie de départ [montant], chiffre d'affaires mensuel prévu [montant ou fourchette], délai de paiement moyen des clients [nombre] jours, charges fixes mensuelles [liste], salaires et charges [montant].\nUn onglet « Mois par mois » avec : encaissements, décaissements, solde du mois, trésorerie de fin de mois.\nToutes les cellules de l'onglet « Mois par mois » doivent être des formules qui renvoient à l'onglet « Hypothèses », sans aucune valeur tapée à la main.\nSignalez en couleur les mois où la trésorerie passe sous [seuil].",
+      liens: [["L'annonce de Claude Sheets (Anthropic, en anglais)", "https://claude.com/changelog/claude-sheets-is-generally-available"], ["Créer des fichiers avec Claude (aide, en anglais)", "https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude"]] },
     { code: "hausse", titre: "4 phrases à coller dans ChatGPT pour annoncer une hausse de prix",
       resume: "Quatre consignes à coller l'une après l'autre : le mail qui annonce la hausse, les raisons, ce que le client garde, et les réponses s'il veut négocier.",
       limite: "L'IA ne connaît ni tes clients ni tes contrats : relis chaque mail avant de l'envoyer. Vérifie dans ton contrat ou tes conditions générales si un délai de prévenance est prévu. Les chiffres et les raisons restent les tiens.",
