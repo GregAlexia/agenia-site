@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "faq", titre: "Épisode 12 : les questions qu'on te pose 10 fois",
+      resume: "Un mail arrive, un flux n8n le confie à l'IA avec ta FAQ, et la réponse t'attend en brouillon dans Gmail. Tu relis, tu envoies.",
+      limite: "L'IA peut se tromper ou mal lire une question : relis chaque brouillon avant de l'envoyer. Hors de ta FAQ, c'est toi qui réponds. Teste d'abord avec ta propre adresse. Les « 40 questions » de la vidéo sont une scène de démonstration.",
+      prompt: "Tu réponds aux mails des clients de mon entreprise.\nUtilise uniquement la FAQ ci-dessous. N'invente rien : ni horaire, ni prix, ni délai.\nSi la réponse n'est pas dans la FAQ, écris seulement : À TOI DE RÉPONDRE\nRéponds en français, poliment, en 5 lignes au plus, sans signature.\n\nFAQ :\n(colle ici tes questions et tes réponses)",
+      liens: [["Gmail Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger"], ["OpenAI, Generate a Chat Completion (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/text-operations"], ["Gmail, créer un brouillon (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/draft-operations"]] },
     { code: "tableur", titre: "Tes tableaux avec Claude : trésorerie, devis, budget",
       resume: "Claude Sheets construit une feuille de calcul à partir d'une simple demande. Ouvert à toutes les offres de Claude, gratuite comprise, depuis le 17 décembre 2026.",
       limite: "Claude construit des formules, il ne connaît pas ton entreprise : relis les hypothèses avec qui connaît les chiffres, vérifie chaque total important et ne saisis ni noms de clients ou de salariés, ni coordonnées bancaires.",
