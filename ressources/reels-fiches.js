@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "hausse", titre: "4 phrases à coller dans ChatGPT pour annoncer une hausse de prix",
+      resume: "Quatre consignes à coller l'une après l'autre : le mail qui annonce la hausse, les raisons, ce que le client garde, et les réponses s'il veut négocier.",
+      limite: "L'IA ne connaît ni tes clients ni tes contrats : relis chaque mail avant de l'envoyer. Vérifie dans ton contrat ou tes conditions générales si un délai de prévenance est prévu. Les chiffres et les raisons restent les tiens.",
+      prompt: "Écris un mail chaleureux pour annoncer à mes clients que mes prix augmentent de [x] % au [date]. 10 lignes au plus.\n\nAjoute 3 raisons concrètes à cette hausse, sans te justifier. Mes raisons : [tes raisons].\n\nRappelle ce qui ne change pas pour le client : délais, service, contact.\n\nPrépare 3 réponses polies au client qui veut négocier.",
+      liens: [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/"], ["Claude", "https://claude.ai/"]] },
     { code: "flux", titre: "n8n gratuit sur ton PC : le tuto pas à pas",
       resume: "n8n automatise tes tâches répétitives et se connecte à plus de 1 500 services. Voici comment l'installer chez toi, d'après son README sur GitHub.",
       limite: "Gratuit pour l'usage interne de ton entreprise ou un usage personnel, pas pour le revendre (licence Sustainable Use, « fair-code » et non open source au sens strict). Le script demande Docker. Outil non testé par nous.",
