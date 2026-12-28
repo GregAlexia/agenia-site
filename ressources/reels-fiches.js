@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "voix", titre: "Ta voix lit tes textes : Chatterbox, la voix IA gratuite",
+      resume: "Chatterbox, projet open source vu sur GitHub, transforme un texte en audio, en français et dans 22 autres langues, avec la voix d'un extrait de dix secondes.",
+      limite: "Plus maintenu depuis août 2026 : code en archive, sans support. Chaque fichier porte un filigrane invisible. N'imite que ta voix, ou une voix qui t'a donné son accord. Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
+      prompt: "from chatterbox.mtl_tts import ChatterboxMultilingualTTS\nimport torchaudio as ta\nmodele = ChatterboxMultilingualTTS.from_pretrained(device=\"cpu\", t3_model=\"v3\")\nwav = modele.generate(\"Bonjour, voici mon premier texte lu par l'IA.\", language_id=\"fr\", audio_prompt_path=\"ma-voix.wav\")\nta.save(\"mon-texte.wav\", wav, modele.sr)",
+      liens: [["Chatterbox sur GitHub (en anglais)", "https://github.com/resemble-ai/chatterbox"], ["Les exemples audio (en anglais)", "https://resemble-ai.github.io/chatterbox_demopage/"]] },
     { code: "faq", titre: "Épisode 12 : les questions qu'on te pose 10 fois",
       resume: "Un mail arrive, un flux n8n le confie à l'IA avec ta FAQ, et la réponse t'attend en brouillon dans Gmail. Tu relis, tu envoies.",
       limite: "L'IA peut se tromper ou mal lire une question : relis chaque brouillon avant de l'envoyer. Hors de ta FAQ, c'est toi qui réponds. Teste d'abord avec ta propre adresse. Les « 40 questions » de la vidéo sont une scène de démonstration.",
