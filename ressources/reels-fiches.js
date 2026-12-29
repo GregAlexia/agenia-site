@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "retour", titre: "Bungee : l'agent IA de bureau qu'on peut annuler",
+      resume: "Un agent open source qui clique et tape dans tes applis à ta place, et qui note chaque étape pour pouvoir tout remettre comme avant.",
+      limite: "Version 1.0.0 toute récente, jamais lancée sur un vrai PC Windows. Un envoi, un paiement ou une suppression définitive ne s'annulent pas : il demande avant. Les étoiles mesurent l'intérêt du moment, pas la fiabilité. Outil non testé par nous.",
+      prompt: "npx bungee-irci",
+      liens: [["Bungee sur GitHub (en anglais)", "https://github.com/sherwinvishesh/bungee"]] },
     { code: "banque", titre: "4 phrases à coller dans ChatGPT avant ton rendez-vous à la banque",
       resume: "Quatre consignes à coller l'une après l'autre : tes chiffres résumés, les questions du banquier, l'usage du prêt, et un entraînement face à un banquier sceptique.",
       limite: "ChatGPT ne vérifie pas tes chiffres et ne connaît pas ta banque : fais valider les montants par ton comptable. Ne colle jamais de numéro de compte, de mot de passe ni de nom de client.",
