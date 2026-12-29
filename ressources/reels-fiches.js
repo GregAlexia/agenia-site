@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "pdf", titre: "Stirling PDF : fusionner, signer et compresser tes PDF sans abonnement",
+      resume: "Projet open source vu sur GitHub : plus de 50 outils pour tes PDF (fusionner, signer, OCR, compresser…), sur ta machine, sans envoyer tes documents ailleurs.",
+      limite: "Il faut Docker pour la commande ci-dessous. Projet « open-core » : le cœur est sous licence MIT, certaines parties et les offres serveur et entreprise sont payantes. Les étoiles mesurent l'intérêt du moment, pas la fiabilité. Outil non testé par nous.",
+      prompt: "docker run -p 8080:8080 docker.stirlingpdf.com/stirlingtools/stirling-pdf",
+      liens: [["Stirling PDF sur GitHub (en anglais)", "https://github.com/Stirling-Tools/Stirling-PDF"]] },
     { code: "retour", titre: "Bungee : l'agent IA de bureau qu'on peut annuler",
       resume: "Un agent open source qui clique et tape dans tes applis à ta place, et qui note chaque étape pour pouvoir tout remettre comme avant.",
       limite: "Version 1.0.0 toute récente, jamais lancée sur un vrai PC Windows. Un envoi, un paiement ou une suppression définitive ne s'annulent pas : il demande avant. Les étoiles mesurent l'intérêt du moment, pas la fiabilité. Outil non testé par nous.",
