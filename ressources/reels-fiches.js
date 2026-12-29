@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "banque", titre: "4 phrases à coller dans ChatGPT avant ton rendez-vous à la banque",
+      resume: "Quatre consignes à coller l'une après l'autre : tes chiffres résumés, les questions du banquier, l'usage du prêt, et un entraînement face à un banquier sceptique.",
+      limite: "ChatGPT ne vérifie pas tes chiffres et ne connaît pas ta banque : fais valider les montants par ton comptable. Ne colle jamais de numéro de compte, de mot de passe ni de nom de client.",
+      prompt: "Voici mes chiffres de l'année : [chiffre d'affaires, résultat, trésorerie]. Résume-les en 5 lignes, comme les lirait un banquier.\n\nListe les 5 questions qu'un banquier va me poser sur ce projet : [ton projet, montant demandé].\n\nAide-moi à expliquer à quoi servira le prêt, en 3 phrases simples.\n\nJoue le banquier sceptique : pose-moi tes objections une par une, et attends ma réponse avant la suivante.",
+      liens: [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/"], ["Claude", "https://claude.ai/"]] },
     { code: "voix", titre: "Ta voix lit tes textes : Chatterbox, la voix IA gratuite",
       resume: "Chatterbox, projet open source vu sur GitHub, transforme un texte en audio, en français et dans 22 autres langues, avec la voix d'un extrait de dix secondes.",
       limite: "Plus maintenu depuis août 2026 : code en archive, sans support. Chaque fichier porte un filigrane invisible. N'imite que ta voix, ou une voix qui t'a donné son accord. Les étoiles mesurent l'intérêt du moment, pas la fiabilité.",
