@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "recrute", titre: "Épisode 13 : lire 80 CV sans y passer la nuit",
+      resume: "Un flux n8n lit le texte de chaque CV en PDF, l'IA en tire une fiche sur tes critères, et chaque candidat devient une ligne de ton tableau. C'est toi qui choisis.",
+      limite: "L'IA résume, elle ne trie pas et ne décide pas : c'est toi qui choisis. Elle peut mal lire un CV, vérifie chaque fiche avant d'écarter quelqu'un. Un CV contient des données personnelles : garde le tableau privé. Les 80 CV de la vidéo sont une démo.",
+      prompt: "Tu aides à lire des CV. Tu résumes, tu ne notes pas et tu ne classes pas les candidats.\nRemplis seulement les champs demandés, avec ce qui est écrit dans le CV. Si une information manque, écris : NON INDIQUÉ.\nNe déduis rien sur l'âge, la santé, la situation familiale ou l'origine.\nRéponds en français, en phrases courtes.",
+      liens: [["Extract From File (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.extractfromfile"], ["Information Extractor (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor"], ["Google Sheets, Append Row (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations"]] },
     { code: "entretien", titre: "4 phrases à coller dans ChatGPT pour préparer tes entretiens annuels",
       resume: "Quatre consignes à coller l'une après l'autre : l'année de ton salarié résumée, des questions pour le faire parler, ce qui doit changer, et trois objectifs.",
       limite: "Ne colle ni le nom de ton salarié, ni rien sur sa santé ou sa vie privée : écris « mon salarié ». L'IA ne connaît ni ton salarié ni tes obligations d'employeur : relis tout, et garde la décision pour toi.",
