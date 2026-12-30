@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "entretien", titre: "4 phrases à coller dans ChatGPT pour préparer tes entretiens annuels",
+      resume: "Quatre consignes à coller l'une après l'autre : l'année de ton salarié résumée, des questions pour le faire parler, ce qui doit changer, et trois objectifs.",
+      limite: "Ne colle ni le nom de ton salarié, ni rien sur sa santé ou sa vie privée : écris « mon salarié ». L'IA ne connaît ni ton salarié ni tes obligations d'employeur : relis tout, et garde la décision pour toi.",
+      prompt: "Voici mes notes sur l'année de mon salarié : [faits, réussites, difficultés, sans nom]. Résume-les en 5 points.\n\nPrépare 5 questions ouvertes pour qu'il raconte son année, ce qui l'a aidé et ce qui l'a freiné.\n\nAide-moi à dire ce qui doit changer, en 3 phrases, sans le braquer : [ce qui doit changer].\n\nPropose 3 objectifs clairs et mesurables pour l'année qui vient, à partir de tout ce qu'on vient de voir.",
+      liens: [["ChatGPT", "https://chatgpt.com/"], ["Gemini", "https://gemini.google.com/"], ["Claude", "https://claude.ai/"]] },
     { code: "pdf", titre: "Stirling PDF : fusionner, signer et compresser tes PDF sans abonnement",
       resume: "Projet open source vu sur GitHub : plus de 50 outils pour tes PDF (fusionner, signer, OCR, compresser…), sur ta machine, sans envoyer tes documents ailleurs.",
       limite: "Il faut Docker pour la commande ci-dessous. Projet « open-core » : le cœur est sous licence MIT, certaines parties et les offres serveur et entreprise sont payantes. Les étoiles mesurent l'intérêt du moment, pas la fiabilité. Outil non testé par nous.",
