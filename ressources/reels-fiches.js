@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "ecran", titre: "TailRemote : ton PC ouvert depuis ton téléphone, le tuto complet",
+      resume: "Un outil gratuit et open source pour voir et piloter ton ordinateur dans le navigateur de ton téléphone ou de ta tablette. Le tuto en 6 étapes.",
+      limite: "Projet d'un mois, sous licence AGPL : les deux appareils doivent être sur le même réseau privé (Tailscale, VPN ou réseau local). Garde-le pour tes appareils, pas pour les données sensibles de tes clients.",
+      liens: [["TailRemote sur GitHub (code et téléchargement)", "https://github.com/LewisOrton/tailremote"], ["Le mode d'emploi en français", "https://github.com/LewisOrton/tailremote/blob/HEAD/docs/i18n/README.fr.md"], ["La console Tailscale (certificats HTTPS)", "https://login.tailscale.com/admin/dns"]] },
     { code: "copilot", titre: "Copilot déjà dans ton Microsoft 365 : 3 usages, et quand payer",
       resume: "Ce que contient la version incluse de Copilot, ce qu'elle voit de tes données, trois consignes pour Outlook, Word et Excel, et les prix pour décider.",
       limite: "Copilot peut se tromper : relis chaque brouillon, surtout les noms, les montants et les dates. Les prix changent : ceux-ci ont été relevés le 31/12/2026 sur les pages de Microsoft France, hors taxes. Ton intitulé de licence dit ce que tu as vraiment.",
