@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "pixel", titre: "Upscayl : agrandis tes images avec l'IA",
+      resume: "Upscayl, logiciel libre vu sur GitHub, agrandit et améliore les images en basse résolution grâce à l'IA, sur ton ordinateur.",
+      limite: "Il faut une carte graphique compatible Vulkan : la plupart des puces intégrées ne suffisent pas. Il ne rattrape ni le flou ni la mise au point. Outil non testé par nous.",
+      liens: [["Le site officiel d'Upscayl", "https://upscayl.org"], ["Le dépôt GitHub (en anglais)", "https://github.com/upscayl/upscayl"], ["Les modèles supplémentaires (en anglais)", "https://github.com/upscayl/custom-models"]] },
     { code: "audio", titre: "Buzz : tes audios en texte, sur ton ordi",
       resume: "Un outil gratuit et open source, vu sur GitHub, qui transcrit tes réunions et tes vocaux hors ligne, en 7 étapes.",
       limite: "Un petit modèle va vite mais se trompe plus ; selon la FAQ, Large-V3 peut inventer des mots : relis. Avec une clé OpenAI, la transcription se fait sur leur serveur. Mac : puce Apple requise (Intel : version 1.4.5 au plus). Outil non testé par nous.",
