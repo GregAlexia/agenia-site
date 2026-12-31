@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "copilot", titre: "Copilot déjà dans ton Microsoft 365 : 3 usages, et quand payer",
+      resume: "Ce que contient la version incluse de Copilot, ce qu'elle voit de tes données, trois consignes pour Outlook, Word et Excel, et les prix pour décider.",
+      limite: "Copilot peut se tromper : relis chaque brouillon, surtout les noms, les montants et les dates. Les prix changent : ceux-ci ont été relevés le 31/12/2026 sur les pages de Microsoft France, hors taxes. Ton intitulé de licence dit ce que tu as vraiment.",
+      prompt: "Résume ce fil de mails en trois points : ce qui a été décidé, ce que l'on attend de moi, et la date limite si elle est mentionnée.\nEnsuite, propose une réponse courte, au vouvoiement, sur un ton cordial et professionnel, qui [indique ta position : accepter / demander un délai / poser une question].\nSi une information manque pour répondre, signale-la au lieu de l'inventer.",
+      liens: [["Confidentialité de Copilot Chat (Microsoft, en anglais)", "https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections"], ["Offres et prix Microsoft 365 pour les PME (Microsoft France)", "https://www.microsoft.com/fr-fr/microsoft-365/business/with-copilot-plans-and-pricing"], ["Microsoft 365 Business Standard avec Copilot (Microsoft France)", "https://www.microsoft.com/fr-fr/microsoft-365/business/microsoft-365-business-standard-with-copilot"]] },
     { code: "docs", titre: "AnythingLLM : ton ChatGPT privé qui lit tes documents",
       resume: "Gratuit, open source, près de 70 000 étoiles sur GitHub : il répond à partir de tes PDF et fichiers Word, sources à l'appui, sur ton ordinateur par défaut.",
       limite: "Avec un service en ligne (OpenAI, Mistral, Claude…), tes questions et extraits de documents partent chez lui : pour le confidentiel, reste en local. Comptes et rôles : version Docker seulement. Outil non testé par nous.",
