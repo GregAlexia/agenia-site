@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "audio", titre: "Buzz : tes audios en texte, sur ton ordi",
+      resume: "Un outil gratuit et open source, vu sur GitHub, qui transcrit tes réunions et tes vocaux hors ligne, en 7 étapes.",
+      limite: "Un petit modèle va vite mais se trompe plus ; selon la FAQ, Large-V3 peut inventer des mots : relis. Avec une clé OpenAI, la transcription se fait sur leur serveur. Mac : puce Apple requise (Intel : version 1.4.5 au plus). Outil non testé par nous.",
+      liens: [["Buzz sur GitHub (README, en anglais)", "https://github.com/chidiwilliams/buzz"], ["Téléchargements Buzz sur SourceForge", "https://sourceforge.net/projects/buzz-captions/files/"], ["FAQ de Buzz (en anglais)", "https://github.com/chidiwilliams/buzz/blob/main/docs/docs/faq.md"], ["Importer un fichier (doc Buzz, en anglais)", "https://github.com/chidiwilliams/buzz/blob/main/docs/docs/usage/1_file_import.md"]] },
     { code: "plan", titre: "Ton plan de l'année sur 1 page : le prompt",
       resume: "Un prompt à copier dans ton assistant IA : il te pose 5 questions, puis rend ton plan 2027 sur une seule page, en 6 blocs.",
       limite: "L'IA ne connaît pas ton marché et peut se tromper : relis tout, vérifie chaque chiffre, garde les objectifs qui te parlent. N'y mets ni nom de client ni donnée bancaire.",
