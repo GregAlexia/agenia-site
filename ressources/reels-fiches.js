@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "docs", titre: "AnythingLLM : ton ChatGPT privé qui lit tes documents",
+      resume: "Gratuit, open source, près de 70 000 étoiles sur GitHub : il répond à partir de tes PDF et fichiers Word, sources à l'appui, sur ton ordinateur par défaut.",
+      limite: "Avec un service en ligne (OpenAI, Mistral, Claude…), tes questions et extraits de documents partent chez lui : pour le confidentiel, reste en local. Comptes et rôles : version Docker seulement. Outil non testé par nous.",
+      liens: [["Télécharger AnythingLLM (site officiel)", "https://anythingllm.com/download"], ["Le dépôt GitHub (en anglais)", "https://github.com/Mintplex-Labs/anything-llm"], ["La documentation officielle (en anglais)", "https://docs.anythingllm.com"]] },
     { code: "recrute", titre: "Épisode 13 : lire 80 CV sans y passer la nuit",
       resume: "Un flux n8n lit le texte de chaque CV en PDF, l'IA en tire une fiche sur tes critères, et chaque candidat devient une ligne de ton tableau. C'est toi qui choisis.",
       limite: "L'IA résume, elle ne trie pas et ne décide pas : c'est toi qui choisis. Elle peut mal lire un CV, vérifie chaque fiche avant d'écarter quelqu'un. Un CV contient des données personnelles : garde le tableau privé. Les 80 CV de la vidéo sont une démo.",
