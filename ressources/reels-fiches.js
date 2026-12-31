@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "ticket", titre: "Épisode 14 : tes notes de frais en une photo",
+      resume: "Tu envoies la photo d'un ticket à ton bot Telegram : un flux n8n la lit avec l'IA, range la date, le commerçant et les montants dans ton tableau, puis te répond.",
+      limite: "Chaque photo est envoyée à OpenAI, et chaque lecture consomme des jetons sur ton compte OpenAI. L'IA peut mal lire un chiffre : relis chaque ligne et garde tes justificatifs. Les 60 tickets de la vidéo sont une démo.",
+      prompt: "Tu lis la photo d'un ticket de caisse ou d'une facture.\nDonne seulement : la date, le commerçant, le montant TTC, le montant de TVA, et une catégorie parmi : repas, carburant, transport, fournitures, autre.\nRecopie les chiffres tels qu'ils sont écrits, sans rien calculer.\nSi une information est illisible ou absente, écris : À VÉRIFIER.\nRéponds en une ligne par information, en français.",
+      liens: [["Telegram Trigger (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.telegramtrigger"], ["OpenAI, Analyze Image (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.openai/image-operations"], ["Google Sheets, Append Row (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/sheet-operations"], ["Telegram, Send Message (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/message-operations"]] },
     { code: "ecran", titre: "TailRemote : ton PC ouvert depuis ton téléphone, le tuto complet",
       resume: "Un outil gratuit et open source pour voir et piloter ton ordinateur dans le navigateur de ton téléphone ou de ta tablette. Le tuto en 6 étapes.",
       limite: "Projet d'un mois, sous licence AGPL : les deux appareils doivent être sur le même réseau privé (Tailscale, VPN ou réseau local). Garde-le pour tes appareils, pas pour les données sensibles de tes clients.",
