@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "plan", titre: "Ton plan de l'année sur 1 page : le prompt",
+      resume: "Un prompt à copier dans ton assistant IA : il te pose 5 questions, puis rend ton plan 2027 sur une seule page, en 6 blocs.",
+      limite: "L'IA ne connaît pas ton marché et peut se tromper : relis tout, vérifie chaque chiffre, garde les objectifs qui te parlent. N'y mets ni nom de client ni donnée bancaire.",
+      prompt: "Tu es mon associé. Aide-moi à faire le plan 2027 de mon entreprise, sur une seule page.\n[MON ENTREPRISE] activité, taille\n[MON ANNÉE 2026] ce qui a marché, ce qui a coincé\n[MES ENVIES 2027] en vrac\nPose-moi d'abord 5 questions, une par une, et attends mes réponses.\nPuis rends une page en 6 blocs : 1. la destination 2027 en une phrase ; 2. trois objectifs chiffrés, pas plus ; 3. un indicateur par objectif, à regarder chaque mois ; 4. une priorité par trimestre ; 5. trois choses que j'arrête ; 6. le premier pas, à faire lundi.\nRègles : 300 mots au plus, phrases courtes, aucun jargon. N'invente aucun chiffre : s'il manque une info, écris [À COMPLÉTER].",
+      liens: [["Audit offert avec AgenIA", "https://agenia.pro/audit"]] },
     { code: "ticket", titre: "Épisode 14 : tes notes de frais en une photo",
       resume: "Tu envoies la photo d'un ticket à ton bot Telegram : un flux n8n la lit avec l'IA, range la date, le commerçant et les montants dans ton tableau, puis te répond.",
       limite: "Chaque photo est envoyée à OpenAI, et chaque lecture consomme des jetons sur ton compte OpenAI. L'IA peut mal lire un chiffre : relis chaque ligne et garde tes justificatifs. Les 60 tickets de la vidéo sont une démo.",
