@@ -1,9 +1,10 @@
 /* ============================================================
    AgenIA — Bibliothèque des ressources (ressources/reels.html)
-   Trois vues sur la même adresse, pour que les liens déjà envoyés
-   en message privé restent bons : la liste, un article (?r=mot-clé)
-   et les formations (?v=formations). Les textes sont publics ; seuls
-   les fichiers attendent le formulaire (ressources/gate.js).
+   Le lien du message privé (?r=mot-clé) n'ouvre que la ressource de
+   sa vidéo, sans menu ni liste des autres : on l'obtient en
+   s'abonnant et en commentant (décision du 31/12/2026). Sans
+   mot-clé connu, la page dit comment la recevoir. Seuls les fichiers
+   attendent le formulaire (ressources/gate.js).
    ============================================================ */
 (function () {
   "use strict";
@@ -37,37 +38,8 @@
   };
 
   var fiche = fiches.filter(function (f) { return f.code === demande; })[0];
-  var vue = fiche ? "fiche" : parametres.get("v") === "formations" ? "formations" : "liste";
-  parId("fiche").hidden = vue !== "fiche";
-  parId("vueFormations").hidden = vue !== "formations";
-  parId("vueListe").hidden = vue !== "liste";
-
-  /* ---- Rubriques ---- */
-  var rubriques = [
-    { nom: "Ressources gratuites", court: "Gratuit", href: "reels.html", actif: vue !== "formations" },
-    { nom: "Formations", href: "reels.html?v=formations", actif: vue === "formations" },
-    { nom: "Communauté" },
-    { nom: "Ressources" },
-    { nom: "Classement" },
-    { nom: "Gagner €" }
-  ];
-  var dialogue = parId("bientot");
-  var annoncer = function (nom) {
-    parId("bientotTitre").textContent = nom;
-    if (dialogue.showModal) dialogue.showModal();
-  };
-  rubriques.forEach(function (r) {
-    var n = el(r.href ? "a" : "button", "bib-rubrique" + (r.actif ? " est-active" : "") + (r.href ? "" : " est-fermee"));
-    n.appendChild(el("span", "bib-long", r.nom));
-    n.appendChild(el("span", "bib-court", r.court || r.nom));
-    if (r.href) n.href = r.href;
-    else {
-      n.type = "button";
-      n.appendChild(el("span", "bib-verrou", "🔒"));
-      n.addEventListener("click", function () { annoncer(r.nom); });
-    }
-    parId("rubriques").appendChild(n);
-  });
+  parId("fiche").hidden = !fiche;
+  parId("vueAccueil").hidden = !!fiche;
 
   /* ---- Mode clair / sombre : le choix reste dans le navigateur. ---- */
   var appliquer = function (mode) { document.documentElement.setAttribute("data-mode", mode); };
@@ -79,45 +51,6 @@
     appliquer(mode);
     try { localStorage.setItem("agenia_mode", mode); } catch (e) { /* le choix vaut pour cette page */ }
   });
-
-  /* ---- Liste ---- */
-  var creerCarte = function (f, rang) {
-    var t = textes[f.code] || {};
-    var carte = el("a", "bib-carte");
-    carte.href = "reels.html?r=" + f.code;
-    carte.appendChild(el("span", "bib-icone" + (t.reel ? " est-video" : ""), rang || (t.reel ? "▶" : "≡")));
-    var bloc = el("span", "bib-carte__texte");
-    bloc.appendChild(el("strong", null, f.titre));
-    bloc.appendChild(el("span", "bib-extrait", f.resume));
-    bloc.appendChild(el("span", "bib-genre", (t.reel ? "Vidéo et article" : "Article") + (f.fichiers ? " · fichiers à télécharger" : "")));
-    carte.appendChild(bloc);
-    return carte;
-  };
-  fiches.forEach(function (f) { parId("grille").appendChild(creerCarte(f)); });
-
-  /* ---- Formations : un parcours est une suite ordonnée de ressources. ---- */
-  var parcours = window.AgeniaParcours || [];
-  var parCode = function (code) { return fiches.filter(function (f) { return f.code === code; })[0]; };
-  var choisi = parcours.filter(function (p) { return p.id === parametres.get("p"); })[0];
-  var creerParcours = function (p) {
-    var bloc = el("a", "bib-formation bib-parcours " + p.id);
-    bloc.href = "reels.html?v=formations&p=" + p.id;
-    bloc.appendChild(el("p", "bib-etiquette", p.lecons.length + " leçons · gratuit"));
-    bloc.appendChild(el("h2", null, p.titre));
-    bloc.appendChild(el("p", null, p.resume));
-    bloc.appendChild(el("p", "bib-commencer", "▶ Commencer"));
-    return bloc;
-  };
-  parcours.forEach(function (p) { parId("parcours").appendChild(creerParcours(p)); });
-  if (choisi) {
-    parId("catalogue").hidden = true;
-    parId("detail").hidden = false;
-    parId("pTitre").textContent = choisi.titre;
-    parId("pResume").textContent = choisi.resume;
-    choisi.lecons.filter(parCode).forEach(function (code, i) {
-      parId("lecons").appendChild(creerCarte(parCode(code), String(i + 1)));
-    });
-  }
 
   /* ---- Article ---- */
   var zone = parId("telechargements");
@@ -156,19 +89,4 @@
     fiche.fichiers.forEach(function (f) { parId("apercu").appendChild(el("li", null, f[0])); });
   } else zone.hidden = true;
 
-  /* ---- La suite : le lien du message privé mène ici, tout doit s'y trouver. ---- */
-  fiches.filter(function (f) { return f !== fiche; }).forEach(function (f) { parId("autres").appendChild(creerCarte(f)); });
-  parcours.forEach(function (p) { parId("autresParcours").appendChild(creerParcours(p)); });
-  // Les rubriques réservées n'ont encore ni contenu ni prix : elles s'annoncent, sans plus.
-  rubriques.filter(function (r) { return !r.href; }).forEach(function (r) {
-    var b = el("button", "bib-carte bib-reservee");
-    b.type = "button";
-    b.appendChild(el("span", "bib-icone", "🔒"));
-    var bloc = el("span", "bib-carte__texte");
-    bloc.appendChild(el("strong", null, r.nom));
-    bloc.appendChild(el("span", "bib-genre", "Accès réservé · ouvre bientôt"));
-    b.appendChild(bloc);
-    b.addEventListener("click", function () { annoncer(r.nom); });
-    parId("reservees").appendChild(b);
-  });
 })();

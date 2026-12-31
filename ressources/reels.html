@@ -16,7 +16,6 @@
 <body class="bib">
   <aside class="bib-barre">
     <a class="bib-marque" href="../index.html" aria-label="AgenIA, accueil"><img src="../assets/logo_agenia-288.webp" width="615" height="450" alt="AgenIA" /></a>
-    <nav id="rubriques" aria-label="Rubriques"></nav>
   </aside>
 
   <div class="bib-corps">
@@ -26,34 +25,13 @@
     </header>
 
     <main class="bib-main">
-      <section id="vueListe" hidden>
-        <h1>Ressources gratuites</h1>
-        <p class="bib-chapeau">Les guides, flux et liens des vidéos AgenIA.</p>
-        <div id="grille" class="bib-liste"></div>
-      </section>
-
-      <section id="vueFormations" hidden>
-        <div id="catalogue">
-          <h1>Formations en ligne</h1>
-          <p class="bib-chapeau">Des parcours gratuits, à suivre à ton rythme, leçon après leçon.</p>
-          <div id="parcours"></div>
-          <div class="bib-formation">
-            <p class="bib-etiquette">Sur mesure</p>
-            <h2>Formation de tes équipes</h2>
-            <p>Conseil et formation IA à partir de tes propres tâches : ce qu'on automatise, ce qu'on relit, ce qu'on garde à la main.</p>
-            <p><a href="../services.html">Voir l'accompagnement</a></p>
-          </div>
-        </div>
-        <div id="detail" hidden>
-          <p><a class="bib-retour" href="reels.html?v=formations">← Toutes les formations</a></p>
-          <h1 id="pTitre"></h1>
-          <p class="bib-chapeau" id="pResume"></p>
-          <div id="lecons" class="bib-liste"></div>
-        </div>
+      <section id="vueAccueil" hidden>
+        <h1>Ta ressource t'attend</h1>
+        <p class="bib-chapeau">Chaque vidéo a sa ressource. Pour la recevoir, abonne-toi à @agenia_pro et commente le mot-clé sous la vidéo : le lien arrive en message privé.</p>
+        <p class="card__cta"><a class="btn btn--primary btn--lg" href="https://www.instagram.com/agenia_pro/" target="_blank" rel="noopener">S'abonner à @agenia_pro</a></p>
       </section>
 
       <article id="fiche" class="bib-article" hidden>
-        <p><a class="bib-retour" href="reels.html">← Toutes les ressources</a></p>
         <h1 id="titre"></h1>
         <p class="res-article__lede" id="resume"></p>
         <p><a id="video" class="bib-video" target="_blank" rel="noopener" hidden>▶ Voir la vidéo sur Instagram</a></p>
@@ -64,7 +42,7 @@
           <div class="res-gate" id="portail">
             <div class="res-gate__card">
               <h2>Recevoir les fichiers</h2>
-              <p>Ton prénom et ton e-mail, une seule fois : toutes les ressources s'ouvrent ensuite sur cet appareil.</p>
+              <p>Ton prénom et ton e-mail, une seule fois : les fichiers s'ouvrent ensuite sur cet appareil.</p>
               <ul id="apercu" class="bib-apercu" aria-label="Fichiers de cette ressource"></ul>
               <form id="formRessource" novalidate>
                 <input type="hidden" name="access_key" value="659aaa00-f8c4-45f0-a1b7-7f5e5937b082" />
@@ -110,26 +88,16 @@
           <p class="card__cta"><a class="btn btn--primary btn--lg" id="audit" href="https://agenia.pro/audit" target="_blank" rel="noopener">Réserver l'audit offert</a></p>
         </div>
 
-        <h2>Les ressources des autres vidéos</h2>
-        <div id="autres" class="bib-liste"></div>
-
-        <h2>Formations en ligne</h2>
-        <div id="autresParcours"></div>
-
-        <h2>Rubriques réservées</h2>
-        <div id="reservees" class="bib-liste"></div>
+        <div class="res-article__cta">
+          <h2>Les ressources des autres vidéos</h2>
+          <p>Abonne-toi à @agenia_pro et commente le mot-clé sous chaque vidéo : sa ressource arrive en message privé.</p>
+          <p><a class="bib-video" href="https://www.instagram.com/agenia_pro/" target="_blank" rel="noopener">Voir les vidéos sur Instagram</a></p>
+        </div>
       </article>
 
       <p class="bib-pied"><a href="../mentions-legales.html">Mentions légales et confidentialité</a></p>
     </main>
   </div>
-
-  <dialog id="bientot" class="bib-dialogue">
-    <h2 id="bientotTitre"></h2>
-    <p>Cette rubrique ouvre bientôt. En attendant, l'audit de 30 minutes est offert.</p>
-    <p><a class="btn btn--primary" href="https://n8n.srv843744.hstgr.cloud/webhook/audit-agenia?src=ressources-rubrique" target="_blank" rel="noopener">Réserver l'audit offert</a></p>
-    <form method="dialog"><button class="bib-fermer">Fermer</button></form>
-  </dialog>
 
   <script src="../script.js"></script>
   <script src="reels-fiches.js"></script>
