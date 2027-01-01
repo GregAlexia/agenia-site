@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "veille", titre: "Épisode 15 : ne plus rater un appel d'offres",
+      resume: "Chaque matin à 7 h, un flux n8n interroge les annonces du BOAMP, garde celles qui contiennent tes mots-clés et te les envoie par Gmail.",
+      limite: "Ton flux ne lit que le BOAMP : une annonce publiée ailleurs, il ne la voit pas. Il retient seulement les annonces qui contiennent tes mots, écrits comme dans l'annonce. Les 300 annonces réduites à 3 de la vidéo sont une démo.",
+      liens: [["L'API BOAMP sur data.gouv.fr", "https://www.data.gouv.fr/datasets/api-boamp"], ["Le jeu de données BOAMP (data.gouv.fr)", "https://www.data.gouv.fr/datasets/boamp"], ["Le nœud HTTP Request (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/"], ["Le nœud Filter (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.filter/"], ["Gmail, opérations sur les messages (n8n, en anglais)", "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/message-operations/"]] },
     { code: "pixel", titre: "Upscayl : agrandis tes images avec l'IA",
       resume: "Upscayl, logiciel libre vu sur GitHub, agrandit et améliore les images en basse résolution grâce à l'IA, sur ton ordinateur.",
       limite: "Il faut une carte graphique compatible Vulkan : la plupart des puces intégrées ne suffisent pas. Il ne rattrape ni le flou ni la mise au point. Outil non testé par nous.",
