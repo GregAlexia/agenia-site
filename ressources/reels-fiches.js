@@ -14,6 +14,11 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "refus", titre: "Dire non à un client sans le perdre : le prompt",
+      resume: "Un prompt à copier dans ton assistant IA : il écrit un refus clair en 5 phrases, avec une solution à la place, pour garder le client.",
+      limite: "L'IA ne connaît pas ton client et peut se tromper : relis chaque phrase, vérifie les dates et les prix, ajuste le ton. N'y mets ni nom complet, ni mail, ni téléphone, et envoie toi-même.",
+      prompt: "Aide-moi à dire non à un client, sans le perdre.\n[SA DEMANDE] ce qu'il me demande\n[MA RAISON] pourquoi je refuse : délai, prix, hors de mon métier…\n[À LA PLACE] ce que je peux proposer : une autre date, une version réduite, un confrère…\nÉcris un mail de 5 phrases au plus : 1. un merci pour sa demande ; 2. un non clair, dès la 2e phrase ; 3. la raison en une phrase, sans me justifier ; 4. ce que je propose à la place ; 5. une porte ouverte pour la suite.\nRègles : vouvoiement, ton chaleureux, pas d'excuses à répétition, pas de « malheureusement » en ouverture. N'invente rien : s'il manque une info, écris [À COMPLÉTER]. Donne 2 versions : courte et chaleureuse.",
+      liens: [["Audit offert avec AgenIA", "https://agenia.pro/audit"]] },
     { code: "veille", titre: "Épisode 15 : ne plus rater un appel d'offres",
       resume: "Chaque matin à 7 h, un flux n8n interroge les annonces du BOAMP, garde celles qui contiennent tes mots-clés et te les envoie par Gmail.",
       limite: "Ton flux ne lit que le BOAMP : une annonce publiée ailleurs, il ne la voit pas. Il retient seulement les annonces qui contiennent tes mots, écrits comme dans l'annonce. Les 300 annonces réduites à 3 de la vidéo sont une démo.",
