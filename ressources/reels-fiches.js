@@ -14,6 +14,10 @@
   var flux = function (code) { return ["Le flux n8n à importer (JSON)", "reels/" + code + "-flux-n8n.json"]; };
 
   window.AgeniaFiches = [
+    { code: "windows", titre: "PowerToys : 7 outils gratuits de Microsoft pour Windows",
+      resume: "PowerToys, projet open source de Microsoft (licence MIT), réunit plus de 30 utilitaires pour Windows 10 et 11. Voici les 7 qui font gagner du temps au bureau.",
+      limite: "Windows seulement. L'appli collecte des données de diagnostic de base, détaillées sur sa page confidentialité. Le texte lu dans une image n'est pas parfait : relis-le. Avec une clé OpenAI ou Mistral, ton texte part chez ce service et l'usage peut être payant.",
+      liens: [["PowerToys sur GitHub (Microsoft)", "https://github.com/microsoft/PowerToys"], ["Installer PowerToys (Microsoft Learn, en anglais)", "https://learn.microsoft.com/windows/powertoys/install"], ["Text Extractor (Microsoft Learn, en anglais)", "https://learn.microsoft.com/windows/powertoys/text-extractor"], ["Advanced Paste (Microsoft Learn, en anglais)", "https://learn.microsoft.com/windows/powertoys/advanced-paste"], ["PowerRename (Microsoft Learn, en anglais)", "https://learn.microsoft.com/windows/powertoys/powerrename"]] },
     { code: "refus", titre: "Dire non à un client sans le perdre : le prompt",
       resume: "Un prompt à copier dans ton assistant IA : il écrit un refus clair en 5 phrases, avec une solution à la place, pour garder le client.",
       limite: "L'IA ne connaît pas ton client et peut se tromper : relis chaque phrase, vérifie les dates et les prix, ajuste le ton. N'y mets ni nom complet, ni mail, ni téléphone, et envoie toi-même.",
